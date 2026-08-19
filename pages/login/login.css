@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Hassan Derma - Login Page Stylesheet
-   Strict Figma Specification & Responsive Design System
+   Hassan Derma - Login Page Stylesheet (pages/login/login.css)
+   Dedicated styles for the patient sign-in view
    ========================================================================== */
 
 /* --- CSS Variables & Design Tokens --- */
@@ -72,17 +72,15 @@ html, body {
   min-height: 100vh;
   flex-shrink: 0;
   
-  /* High quality gradient overlay over texture */
   background: 
     linear-gradient(0deg, rgba(15, 118, 110, 0.88), rgba(15, 118, 110, 0.85)),
-    url('assets/images/dermatology_bg.jpg') no-repeat center center / cover;
+    url('../../assets/images/dermatology_bg.jpg') no-repeat center center / cover;
   
   color: var(--white);
   position: relative;
   overflow: hidden;
 }
 
-/* Subtle decorative glowing background accent */
 .left-panel::before {
   content: '';
   position: absolute;

@@ -2,137 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=pages/login/login.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hassan Derma - Patient Portal Sign In</title>
-  
-  <!-- Google Fonts: Manrope & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <title>Hassan Derma - Redirecting...</title>
+  <script>
+    window.location.href = "pages/login/login.html";
+  </script>
 </head>
-<body>
-  <div class="login-wrapper">
-    <!-- Left Branded Panel -->
-    <aside class="left-panel">
-      <!-- Brand Header -->
-      <div class="brand-header">
-        <div class="logo-icon-box">
-          <!-- Activity/Pulse Icon -->
-          <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
-        </div>
-        <span class="brand-name">Hassan Derma</span>
-      </div>
-
-      <!-- Hero Message Content -->
-      <div class="hero-content">
-        <div class="welcome-badge">
-          <span>WELCOME BACK</span>
-        </div>
-        <h1 class="hero-title">Your skin health, our priority.</h1>
-        <p class="hero-description">
-          Access your personalized medical records, view test results, and manage your upcoming dermatology sessions with Dr. Ahmed Hassan.
-        </p>
-      </div>
-
-      <!-- Footer Info -->
-      <div class="brand-footer">
-        <span>Cairo Clinical Center · Dr. Ahmed Hassan</span>
-      </div>
-    </aside>
-
-    <!-- Right Form Panel -->
-    <main class="right-panel">
-      <!-- Login Card -->
-      <div class="login-card">
-        <div class="card-header">
-          <h2 class="form-title">Sign In</h2>
-          <p class="form-subtitle">Enter your credentials to access your patient dashboard.</p>
-        </div>
-
-        <form id="loginForm" class="login-form" novalidate>
-          <div class="form-fields">
-            <!-- Email Input -->
-            <div class="input-group">
-              <label for="email" class="input-label">Email Address</label>
-              <div class="input-box-wrapper">
-                <input 
-                  type="email" 
-                  id="email" 
-                  name="email" 
-                  class="input-field" 
-                  placeholder="e.g. patrick@gmail.com" 
-                  autocomplete="email"
-                  required
-                >
-                <div class="input-icon-right email-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                </div>
-              </div>
-              <span class="error-message" id="emailError"></span>
-            </div>
-
-            <!-- Password Input -->
-            <div class="input-group">
-              <div class="label-row">
-                <label for="password" class="input-label">Password</label>
-                <a href="#forgot" class="forgot-link" tabindex="-1">Forgot?</a>
-              </div>
-              <div class="input-box-wrapper">
-                <input 
-                  type="password" 
-                  id="password" 
-                  name="password" 
-                  class="input-field" 
-                  placeholder="••••••••" 
-                  autocomplete="current-password"
-                  required
-                >
-                <button type="button" class="toggle-password-btn" id="togglePassword" aria-label="Toggle password visibility">
-                  <!-- Eye Icon (Show) -->
-                  <svg class="eye-icon eye-show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                  <!-- Eye Off Icon (Hide) -->
-                  <svg class="eye-icon eye-hide hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                  </svg>
-                </button>
-              </div>
-              <span class="error-message" id="passwordError"></span>
-            </div>
-          </div>
-
-          <!-- Actions: Button & Register Link -->
-          <div class="form-actions">
-            <button type="submit" class="submit-button" id="submitBtn">
-              <span class="btn-text">Login</span>
-              <div class="spinner hidden" id="btnSpinner"></div>
-            </button>
-
-            <div class="register-row">
-              <span class="register-prompt">Don't have an account?</span>
-              <a href="#register" class="register-link">Register</a>
-            </div>
-          </div>
-        </form>
-      </div>
-    </main>
-  </div>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- Script -->
-  <script src="app.js"></script>
+<body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #F0FDFA; color: #0F766E;">
+  <p>Redirecting to Hassan Derma Patient Portal... <a href="pages/login/login.html" style="color: #0F766E; font-weight: bold;">Click here if not redirected</a>.</p>
 </body>
 </html>
