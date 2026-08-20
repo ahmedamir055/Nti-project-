@@ -1,0 +1,189 @@
+.hero-section {
+  width: 100%;
+  background-color: var(--bg-tint);
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.08);
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Image styling */
+.hero-image-wrapper {
+  flex-shrink: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 4px solid var(--white);
+  background-color: var(--white);
+}
+
+.doctor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Details styling */
+.hero-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.doctor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doctor-name {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #E6FFFA;
+  color: var(--primary-teal);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.specialization {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-teal);
+  margin: 0;
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.meta-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-teal);
+  flex-shrink: 0;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.star-icon {
+  width: 18px;
+  height: 18px;
+  color: #F59E0B;
+}
+
+.rating-value {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.reviews-count {
+  color: var(--text-light-muted);
+  font-size: 13px;
+}
+
+.availability-badge {
+  color: #059669;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.dot-online {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.btn-book-appointment {
+  align-self: flex-start;
+  background-color: var(--primary-teal);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: var(--shadow-button);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 4px;
+}
+
+.btn-book-appointment:hover {
+  background-color: var(--primary-teal-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-image-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-details {
+    align-items: center;
+  }
+
+  .doctor-header {
+    justify-content: center;
+  }
+
+  .meta-item {
+    justify-content: center;
+  }
+
+  .meta-row {
+    justify-content: center;
+  }
+
+  .btn-book-appointment {
+    align-self: stretch;
+    text-align: center;
+  }
+}

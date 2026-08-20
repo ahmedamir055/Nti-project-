@@ -1,0 +1,49 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Brand Logo -->
+    <a routerLink="/doctors" class="navbar-brand">
+      <div class="brand-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">MediBook</span>
+        <span class="brand-subtitle">CLINIC</span>
+      </div>
+    </a>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle Navigation Menu">
+      <svg *ngIf="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg *ngIf="isMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Navigation Links & Action Buttons -->
+    <div class="navbar-content" [class.is-open]="isMenuOpen">
+      <ul class="nav-links">
+        <li>
+          <a routerLink="/home" routerLinkActive="active" (click)="isMenuOpen = false">Home</a>
+        </li>
+        <li>
+          <a routerLink="/doctors" routerLinkActive="active" (click)="isMenuOpen = false">Doctors</a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="active" (click)="isMenuOpen = false">Contact</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
+        <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>

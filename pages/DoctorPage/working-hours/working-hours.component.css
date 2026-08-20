@@ -1,0 +1,122 @@
+.working-hours-card {
+  background-color: var(--bg-tint);
+  border: 1px solid rgba(15, 118, 110, 0.15);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.icon-header {
+  width: 44px;
+  height: 44px;
+  background-color: #CCFBF1;
+  color: var(--primary-teal);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.icon-header svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.slot-box {
+  background-color: var(--white);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.active-slot {
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.days {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.badge-active {
+  background-color: #DCFCE7;
+  color: #15803D;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.time-range {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-teal);
+}
+
+.closed-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.days-closed {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.closed-notice {
+  color: #C2410C;
+  font-weight: 700;
+}
+
+.btn-book {
+  background-color: var(--primary-teal);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-button);
+  transition: background-color 0.2s ease;
+  width: 100%;
+}
+
+.btn-book:hover {
+  background-color: var(--primary-teal-dark);
+}
