@@ -1,0 +1,32 @@
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  color: white;
+  direction: rtl;
+  text-align: right;
+}
+.profile {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+h1 {
+  color: #38bdf8;
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+h3 {
+  color: #cdb5e1;
+  margin: 0 0 10px 0;
+}
+p {
+  color: #94a3b8;
+  margin: 0;
+}
+ul {
+  line-height: 1.8;
+  color: #e2e8f0;
+  padding-right: 20px;
+}
