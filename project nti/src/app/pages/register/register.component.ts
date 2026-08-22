@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
-// Custom validator to check that password and confirmPassword match
 export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const password = control.get('password');
   const confirmPassword = control.get('confirmPassword');
@@ -23,10 +23,7 @@ export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): V
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
-  // 1. Reactive form instance
   registerForm: FormGroup;
-
-  // 2. UI State variables
   showPassword = false;
   showConfirmPassword = false;
   isLoading = false;
@@ -35,15 +32,15 @@ export class RegisterComponent {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
-    // Initialize registration form with validation rules
     this.registerForm = this.fb.group(
       {
         fullName: ['', [Validators.required, Validators.minLength(3)]],
         email: ['', [Validators.required, Validators.email]],
-        phone: ['', [Validators.required, Validators.pattern(/^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/)]],
-        password: ['', [Validators.required, Validators.minLength(8)]],
+        phone: ['', [Validators.required, Validators.pattern(/^[+]?[(]?[0-9]{3,4}[)]?[-\s.]?[0-9]{3,4}[-\s.]?[0-9]{4,6}$/)]],
+        password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', [Validators.required]],
         agreeTerms: [false, [Validators.requiredTrue]]
       },
@@ -51,7 +48,6 @@ export class RegisterComponent {
     );
   }
 
-  // Getters for template validation
   get fullName() {
     return this.registerForm.get('fullName');
   }
@@ -83,17 +79,14 @@ export class RegisterComponent {
     );
   }
 
-  // Toggle password visibility
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 
-  // Toggle confirm password visibility
   toggleConfirmPasswordVisibility(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
-  // Handle form submission
   onSubmit(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
@@ -101,20 +94,30 @@ export class RegisterComponent {
     }
 
     this.isLoading = true;
+    const formVal = this.registerForm.value;
 
-    // Simulate API registration request
-    setTimeout(() => {
-      this.isLoading = false;
-      this.showToast('Account created successfully! Redirecting to sign in...', 'success');
-      
-      // Auto-navigate to login page after brief toast delay
-      setTimeout(() => {
-        this.router.navigate(['/login']);
-      }, 1500);
-    }, 1400);
+    this.authService.register({
+      name: formVal.fullName,
+      email: formVal.email,
+      phone: formVal.phone,
+      password: formVal.password,
+      confirmPassword: formVal.confirmPassword
+    }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.showToast('Account created successfully! Redirecting to sign in...', 'success');
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 1200);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        const msg = err?.error?.message || 'Registration failed. Please check your data.';
+        this.showToast(msg, 'error');
+      }
+    });
   }
 
-  // Show a temporary toast message
   private showToast(message: string, type: 'success' | 'error' = 'success'): void {
     this.toastMessage = message;
     this.toastType = type;

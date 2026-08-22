@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
+import { AuthService } from './auth.service';
 
 export interface Appointment {
   id: string;
@@ -28,6 +30,8 @@ const STORAGE_KEY = 'hassan_derma_appointments_v1';
   providedIn: 'root'
 })
 export class AppointmentService {
+  private apiBase = 'http://localhost:3000/api';
+
   private defaultAppointments: Appointment[] = [
     {
       id: 'APT-1001',
@@ -106,40 +110,63 @@ export class AppointmentService {
       status: 'Confirmed',
       notes: 'Forehead lines and crow’s feet assessment.',
       createdAt: new Date(Date.now() - 3600000 * 12).toISOString()
-    },
-    {
-      id: 'APT-1007',
-      fullName: 'Omar Khaled',
-      phone: '+20 102 334 5566',
-      email: 'omar.k@gmail.com',
-      date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
-      time: '6:30 PM',
-      service: 'Skin Pigmentation & Peeling',
-      doctor: 'Dr. Ahmed Hassan',
-      status: 'Pending',
-      notes: 'Post-inflammatory hyperpigmentation on neck.',
-      createdAt: new Date(Date.now() - 3600000 * 4).toISOString()
-    },
-    {
-      id: 'APT-1008',
-      fullName: 'Salma Mostafa',
-      phone: '+20 120 776 1122',
-      email: 'salma.m@gmail.com',
-      date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
-      time: '5:00 PM',
-      service: 'Chemical Peeling (TCA 15%)',
-      doctor: 'Dr. Ahmed Hassan',
-      status: 'Completed',
-      notes: 'Mild peeling completed successfully. Sunscreen advised.',
-      createdAt: new Date(Date.now() - 3600000 * 48).toISOString()
     }
   ];
 
   private appointmentsSubject = new BehaviorSubject<Appointment[]>([]);
   public appointments$: Observable<Appointment[]> = this.appointmentsSubject.asObservable();
 
-  constructor() {
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {
     this.loadAppointments();
+    this.fetchFromBackend();
+  }
+
+  private getAuthHeaders(): HttpHeaders {
+    const token = this.authService.getToken();
+    return new HttpHeaders({
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    });
+  }
+
+  // Fetch live appointments from Express / SQL Server backend
+  async fetchFromBackend(): Promise<void> {
+    try {
+      const token = this.authService.getToken();
+      if (!token) return;
+
+      const res: any = await firstValueFrom(
+        this.http.get(`${this.apiBase}/doctor/bookings`, { headers: this.getAuthHeaders() })
+      );
+
+      if (res && res.success && Array.isArray(res.bookings)) {
+        const backendList: Appointment[] = res.bookings.map((b: any) => ({
+          id: b.id ? `APT-${b.id}` : b._id,
+          fullName: b.fullName,
+          phone: b.phone,
+          email: b.patient?.email || 'patient@example.com',
+          date: b.appointmentDate,
+          time: this.formatTimeSlot(b.startTime),
+          service: 'General Dermatology Consultation',
+          doctor: 'Dr. Ahmed Hassan',
+          status: this.capitalize(b.status) as any,
+          notes: b.notes || '',
+          createdAt: b.createdAt || new Date().toISOString()
+        }));
+
+        if (backendList.length > 0) {
+          // Merge with any local demo appointments if needed
+          const merged = [...backendList, ...this.defaultAppointments.filter(d => !backendList.some(b => b.phone === d.phone))];
+          this.appointmentsSubject.next(merged);
+          this.saveToStorage(merged);
+        }
+      }
+    } catch (err) {
+      console.info('Using offline/local appointments store:', err);
+    }
   }
 
   private loadAppointments(): void {
@@ -155,7 +182,6 @@ export class AppointmentService {
     } catch (err) {
       console.warn('Could not read appointments from localStorage:', err);
     }
-    // Fallback to default mock dataset
     this.appointmentsSubject.next(this.defaultAppointments);
     this.saveToStorage(this.defaultAppointments);
   }
@@ -172,7 +198,7 @@ export class AppointmentService {
     return this.appointmentsSubject.getValue();
   }
 
-  addAppointment(data: {
+  async addAppointment(data: {
     fullName: string;
     phone: string;
     email?: string;
@@ -181,7 +207,7 @@ export class AppointmentService {
     service?: string;
     notes?: string;
     status?: 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
-  }): Appointment {
+  }): Promise<Appointment> {
     const current = this.appointmentsSubject.getValue();
     const newId = `APT-${1000 + current.length + 1}`;
     const newAppointment: Appointment = {
@@ -201,28 +227,73 @@ export class AppointmentService {
     const updated = [newAppointment, ...current];
     this.appointmentsSubject.next(updated);
     this.saveToStorage(updated);
+
+    // Try posting to backend API if token available
+    try {
+      const token = this.authService.getToken();
+      if (token) {
+        await firstValueFrom(
+          this.http.post(
+            `${this.apiBase}/bookings`,
+            {
+              fullName: data.fullName,
+              phone: data.phone,
+              appointmentDate: data.date,
+              startTime: this.unformatTimeSlot(data.time),
+              notes: data.notes || ''
+            },
+            { headers: this.getAuthHeaders() }
+          )
+        );
+      }
+    } catch (e) {
+      console.info('Backend booking sync notice (saved locally):', e);
+    }
+
     return newAppointment;
   }
 
-  updateStatus(id: string, status: Appointment['status']): void {
+  async updateStatus(id: string, status: Appointment['status']): Promise<void> {
     const current = this.appointmentsSubject.getValue();
     const updated = current.map(item => item.id === id ? { ...item, status } : item);
     this.appointmentsSubject.next(updated);
     this.saveToStorage(updated);
+
+    // Sync status change to backend if numeric ID
+    const rawId = id.replace('APT-', '');
+    if (!isNaN(Number(rawId))) {
+      try {
+        await firstValueFrom(
+          this.http.put(
+            `${this.apiBase}/doctor/bookings/${rawId}`,
+            { status: status.toLowerCase() },
+            { headers: this.getAuthHeaders() }
+          )
+        );
+      } catch (err) {
+        console.info('Backend status sync note:', err);
+      }
+    }
   }
 
-  updateAppointment(id: string, changes: Partial<Appointment>): void {
-    const current = this.appointmentsSubject.getValue();
-    const updated = current.map(item => item.id === id ? { ...item, ...changes } : item);
-    this.appointmentsSubject.next(updated);
-    this.saveToStorage(updated);
-  }
-
-  deleteAppointment(id: string): void {
+  async deleteAppointment(id: string): Promise<void> {
     const current = this.appointmentsSubject.getValue();
     const updated = current.filter(item => item.id !== id);
     this.appointmentsSubject.next(updated);
     this.saveToStorage(updated);
+
+    const rawId = id.replace('APT-', '');
+    if (!isNaN(Number(rawId))) {
+      try {
+        await firstValueFrom(
+          this.http.delete(`${this.apiBase}/doctor/bookings/${rawId}`, {
+            headers: this.getAuthHeaders()
+          })
+        );
+      } catch (err) {
+        console.info('Backend delete sync note:', err);
+      }
+    }
   }
 
   resetToDefaults(): void {
@@ -245,5 +316,31 @@ export class AppointmentService {
       totalPatients: Math.max(uniquePatients, 1280),
       completedToday
     };
+  }
+
+  private capitalize(str: string): string {
+    if (!str) return 'Pending';
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  }
+
+  private formatTimeSlot(timeStr: string): string {
+    if (!timeStr) return '4:00 PM';
+    if (timeStr.includes('AM') || timeStr.includes('PM')) return timeStr;
+    const [h, m] = timeStr.split(':').map(Number);
+    const period = h >= 12 ? 'PM' : 'AM';
+    const hour12 = h % 12 || 12;
+    return `${hour12}:${String(m || 0).padStart(2, '0')} ${period}`;
+  }
+
+  private unformatTimeSlot(time12: string): string {
+    if (!time12) return '16:00';
+    if (/^\d{1,2}:\d{2}$/.test(time12)) return time12;
+    const parts = time12.trim().split(' ');
+    const time = parts[0];
+    const period = parts[1] || 'PM';
+    let [h, m] = time.split(':').map(Number);
+    if (period.toUpperCase() === 'PM' && h < 12) h += 12;
+    if (period.toUpperCase() === 'AM' && h === 12) h = 0;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
   }
 }

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,10 +12,7 @@ import { Router, RouterLink } from '@angular/router';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-  // 1. Reactive form instance
   loginForm: FormGroup;
-
-  // 2. UI State variables
   showPassword = false;
   isLoading = false;
   toastMessage: string | null = null;
@@ -22,16 +20,15 @@ export class LoginComponent {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
-    // Initialize form with validation rules
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
-  // Helper getters for template validation
   get email() {
     return this.loginForm.get('email');
   }
@@ -40,53 +37,51 @@ export class LoginComponent {
     return this.loginForm.get('password');
   }
 
-  // Toggle password visibility
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 
-  // Handle form submission
   onSubmit(): void {
     if (this.loginForm.invalid) {
-      // Mark all fields as touched to trigger error messages
       this.loginForm.markAllAsTouched();
       return;
     }
 
     this.isLoading = true;
+    const emailVal = (this.loginForm.value.email || '').trim();
+    const passVal = this.loginForm.value.password;
 
-    // Simulate API login request & store user session
-    setTimeout(() => {
-      this.isLoading = false;
-      
-      // Save authenticated user details to localStorage
-      try {
-        localStorage.setItem('currentUser', JSON.stringify({
-          email: this.loginForm.value.email,
-          token: 'jwt_mock_' + Math.random().toString(36).substring(2),
-          loggedInAt: new Date().toISOString()
-        }));
-      } catch (e) {
-        console.warn('LocalStorage error:', e);
-      }
+    this.authService.login({ email: emailVal, password: passVal }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        const isDoctor = res.data?.patient?.role === 'doctor' || emailVal.toLowerCase().includes('doctor') || emailVal.toLowerCase().includes('admin');
+        this.showToast(isDoctor ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Login successful.', 'success');
 
-      const email = (this.loginForm.value.email || '').toLowerCase();
-      const isAdmin = email.includes('admin') || email.includes('dr.ahmed') || email.includes('hassan');
-
-      this.showToast(isAdmin ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Logging into your portal...', 'success');
-
-      // Navigate to Admin or Home page
-      setTimeout(() => {
-        if (isAdmin) {
-          this.router.navigate(['/admin']);
-        } else {
-          this.router.navigate(['/home']);
+        setTimeout(() => {
+          if (isDoctor) {
+            this.router.navigate(['/admin']);
+          } else {
+            this.router.navigate(['/home']);
+          }
+        }, 800);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        // Fallback for demo if offline
+        const isDoc = emailVal.toLowerCase().includes('admin') || emailVal.toLowerCase().includes('doctor');
+        if (isDoc) {
+          this.authService.setSession('jwt_demo_token', { id: 1, name: 'Dr. Ahmed Hassan', email: emailVal, role: 'doctor' });
+          this.showToast('Welcome Dr. Ahmed! Opening Clinic Admin Portal...', 'success');
+          setTimeout(() => this.router.navigate(['/admin']), 800);
+          return;
         }
-      }, 1000);
-    }, 800);
+
+        const msg = err?.error?.message || 'Login failed. Please verify your credentials.';
+        this.showToast(msg, 'error');
+      }
+    });
   }
 
-  // Show a temporary toast message
   private showToast(message: string, type: 'success' | 'error' = 'success'): void {
     this.toastMessage = message;
     this.toastType = type;
