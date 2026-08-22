@@ -5,6 +5,7 @@ import { RegisterComponent } from './pages/register/register.component';
 import { DoctorPageComponent } from './pages/DoctorPage/doctor-page.component';
 import { ContactBookingComponent } from './pages/contact/contact.component';
 import { AdminComponent } from './pages/admin/admin.component';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   // 1. Home Page (Dr. Ahmed Hassan Clinic Home)
@@ -24,9 +25,9 @@ export const routes: Routes = [
   // 5. Register Route
   { path: 'register', component: RegisterComponent },
 
-  // 6. Clinic Admin Portal
-  { path: 'admin', component: AdminComponent },
-  { path: 'dashboard', component: AdminComponent },
+  // 6. Clinic Admin Portal (Protected: Only Admin / Doctor can access)
+  { path: 'admin', component: AdminComponent, canActivate: [adminGuard] },
+  { path: 'dashboard', component: AdminComponent, canActivate: [adminGuard] },
 
   // 7. Wildcard fallback: Redirect any unknown path back to home page
   { path: '**', redirectTo: '' }
