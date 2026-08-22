@@ -1,0 +1,82 @@
+<section id="reviews" class="reviews-section">
+  <div class="reviews-container">
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-badge">Patient Testimonials</span>
+      <h2 class="section-title">Trusted by Hundreds of Patients</h2>
+      <p class="section-subtitle">
+        Read genuine feedback from patients who have experienced Dr. Ahmed Hassan's dedicated dermatology care.
+      </p>
+    </div>
+
+    <!-- Rating Summary Bar -->
+    <div class="rating-summary-card">
+      <div class="summary-score">
+        <span class="score-number">4.8</span>
+        <div class="stars-row">
+          <span class="star-filled">★</span>
+          <span class="star-filled">★</span>
+          <span class="star-filled">★</span>
+          <span class="star-filled">★</span>
+          <span class="star-filled">★</span>
+        </div>
+        <span class="score-count">Based on 120+ reviews</span>
+      </div>
+
+      <div class="summary-breakdown">
+        <div class="breakdown-item">
+          <span class="item-name">Doctor's Explanation</span>
+          <div class="bar-container">
+            <div class="bar-fill" style="width: 98%;"></div>
+          </div>
+          <span class="item-val">4.9</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="item-name">Clinic Cleanliness & Safety</span>
+          <div class="bar-container">
+            <div class="bar-fill" style="width: 99%;"></div>
+          </div>
+          <span class="item-val">5.0</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="item-name">Staff & Punctuality</span>
+          <div class="bar-container">
+            <div class="bar-fill" style="width: 94%;"></div>
+          </div>
+          <span class="item-val">4.7</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Cards Grid -->
+    <div class="reviews-grid">
+      <div class="review-card" *ngFor="let rev of reviews">
+        <div class="rev-header">
+          <div class="patient-avatar">
+            {{ rev.name.charAt(0) }}
+          </div>
+          <div class="patient-meta">
+            <h4 class="patient-name">{{ rev.name }}</h4>
+            <span class="treatment-tag">{{ rev.treatment }}</span>
+          </div>
+          <span class="rev-date">{{ rev.date }}</span>
+        </div>
+
+        <div class="stars-line">
+          <span *ngFor="let i of [1,2,3,4,5]" class="star-icon">★</span>
+        </div>
+
+        <p class="rev-comment">
+          "{{ rev.comment }}"
+        </p>
+
+        <div class="verified-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Verified Clinic Patient</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

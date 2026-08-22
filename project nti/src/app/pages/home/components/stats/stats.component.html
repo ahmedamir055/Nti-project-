@@ -1,0 +1,11 @@
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stats-grid">
+      <div class="stat-card" *ngFor="let stat of stats">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+        <div class="stat-desc">{{ stat.description }}</div>
+      </div>
+    </div>
+  </div>
+</section>

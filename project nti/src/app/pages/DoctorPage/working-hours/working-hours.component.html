@@ -1,0 +1,34 @@
+<div class="card working-hours-card">
+  <!-- Card Header Icon -->
+  <div class="icon-header">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+    </svg>
+  </div>
+
+  <h3 class="card-title">Working Hours</h3>
+  <p class="card-subtitle">
+    Dermatology consultations are strictly scheduled within these clinical slots to ensure meticulous care.
+  </p>
+
+  <!-- Slots Container -->
+  <div class="slots-container">
+    <!-- Active Slot -->
+    <div class="slot-box active-slot">
+      <div class="slot-header">
+        <span class="days">Sunday – Thursday</span>
+        <span class="badge-active">Active</span>
+      </div>
+      <div class="time-range">4:00 PM – 10:00 PM</div>
+    </div>
+
+    <!-- Closed Slot -->
+    <div class="slot-box closed-slot">
+      <span class="days-closed">Friday – Saturday</span>
+      <span class="closed-notice">Closed (Emergencies Only)</span>
+    </div>
+  </div>
+
+  <!-- Action Button (TODO: Connects to Book page) -->
+  <a routerLink="/book" class="btn-book">Book an Appointment</a>
+</div>

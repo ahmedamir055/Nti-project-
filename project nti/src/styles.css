@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Hassan Derma - Global Stylesheet
+   ========================================================================== */
+
+/* --- CSS Variables & Design Tokens --- */
+:root {
+  --primary-teal: #0F766E;
+  --primary-teal-dark: #0d655f;
+  --primary-teal-light: #14b8a6;
+  --mint-tint: #CCFBF1;
+  --bg-tint: #F0FDFA;
+  --text-dark: #111827;
+  --text-muted: #4B5563;
+  --text-light-muted: #9CA3AF;
+  --input-bg: #F9FAFB;
+  --input-border: #E5E7EB;
+  --input-border-error: #EF4444;
+  --white: #FFFFFF;
+  
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-card: 0px 12px 32px rgba(15, 118, 110, 0.0705882);
+  --shadow-button: 0px 4px 12px rgba(15, 118, 110, 0.2);
+  --shadow-input-focus: 0 0 0 3.5px rgba(15, 118, 110, 0.15);
+  
+  --radius-card: 24px;
+  --radius-input: 8px;
+  --radius-logo: 12px;
+  --radius-badge: 100px;
+}
+
+/* --- Base Resets --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background-color: var(--white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  border-left: 4px solid var(--primary-teal);
+  animation: slideInToast 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-width: 360px;
+}
+
+.toast.toast-error {
+  border-left-color: var(--input-border-error);
+}
+
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

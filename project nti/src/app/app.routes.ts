@@ -1,0 +1,34 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
+import { RegisterComponent } from './pages/register/register.component';
+import { DoctorPageComponent } from './pages/DoctorPage/doctor-page.component';
+import { ContactBookingComponent } from './pages/contact/contact.component';
+import { AdminComponent } from './pages/admin/admin.component';
+
+export const routes: Routes = [
+  // 1. Home Page (Dr. Ahmed Hassan Clinic Home)
+  { path: '', component: HomeComponent },
+  { path: 'home', component: HomeComponent },
+
+  // 2. Doctor Profile Page route
+  { path: 'doctors', component: DoctorPageComponent },
+
+  // 3. Contact & Appointment Booking routes
+  { path: 'contact', component: ContactBookingComponent },
+  { path: 'book', component: ContactBookingComponent },
+
+  // 4. Sign In Route
+  { path: 'login', component: LoginComponent },
+
+  // 5. Register Route
+  { path: 'register', component: RegisterComponent },
+
+  // 6. Clinic Admin Portal
+  { path: 'admin', component: AdminComponent },
+  { path: 'dashboard', component: AdminComponent },
+
+  // 7. Wildcard fallback: Redirect any unknown path back to home page
+  { path: '**', redirectTo: '' }
+];
+

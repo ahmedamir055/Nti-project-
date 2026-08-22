@@ -1,0 +1,21 @@
+.about-card {
+  background-color: var(--white);
+  border: 1px solid var(--input-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}

@@ -1,0 +1,269 @@
+.about-section {
+  width: 100%;
+  background-color: var(--white);
+  padding: 80px 24px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.about-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: flex-start;
+}
+
+/* Left Column */
+.about-bio-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  background-color: #CCFBF1;
+  padding: 6px 14px;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.lead-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.body-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+/* Qualifications Box */
+.qualifications-box {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.box-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+}
+
+.box-title svg {
+  color: var(--primary-teal);
+}
+
+.credentials-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.credentials-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bullet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary-teal);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.cred-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.cred-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.cred-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Right Column (Values Card) */
+.values-card {
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  border: 1px solid #CCFBF1;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 12px 30px -10px rgba(15, 118, 110, 0.08);
+}
+
+.card-heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.card-intro {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #CCFBF1;
+  color: var(--primary-teal);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.value-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.value-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.value-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Clinic Guarantee */
+.clinic-guarantee {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.guarantee-icon {
+  font-size: 24px;
+}
+
+.guarantee-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.guarantee-text strong {
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.guarantee-text span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.action-wrap {
+  display: flex;
+}
+
+.btn-schedule {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--primary-teal);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-schedule:hover {
+  background-color: var(--primary-teal-dark);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 56px 16px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .values-card {
+    padding: 24px 16px;
+  }
+}

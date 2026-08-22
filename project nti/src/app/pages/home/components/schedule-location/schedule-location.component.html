@@ -1,0 +1,97 @@
+<section id="schedule-location" class="schedule-section">
+  <div class="schedule-container">
+    <!-- Header -->
+    <div class="section-header">
+      <span class="section-badge">Plan Your Visit</span>
+      <h2 class="section-title">Clinic Hours & Location</h2>
+      <p class="section-subtitle">
+        Conveniently located in New Cairo with evening hours to accommodate your busy schedule. Walk-ins welcome based on availability, appointments recommended.
+      </p>
+    </div>
+
+    <div class="schedule-grid">
+      <!-- Left Card: Working Hours -->
+      <div class="info-card hours-card">
+        <div class="card-top">
+          <div class="card-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3 class="card-title">Working Hours</h3>
+            <span class="card-sub">Weekly Consultation Schedule</span>
+          </div>
+        </div>
+
+        <ul class="schedule-list">
+          <li *ngFor="let item of schedule" [class.today-active]="item.isToday" [class.closed]="!item.isOpen">
+            <span class="day-name">
+              {{ item.day }}
+              <span *ngIf="item.isToday" class="today-pill">Today</span>
+            </span>
+            <span class="hours-time">{{ item.hours }}</span>
+          </li>
+        </ul>
+
+        <div class="hours-notice">
+          <span class="dot-live"></span>
+          <span>Clinic is currently <strong>Open</strong> for consultations.</span>
+        </div>
+      </div>
+
+      <!-- Right Card: Location & Direct Contact -->
+      <div class="info-card location-card">
+        <div class="card-top">
+          <div class="card-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="card-title">Clinic Address</h3>
+            <span class="card-sub">Modern Medical Center</span>
+          </div>
+        </div>
+
+        <div class="address-details">
+          <div class="address-box">
+            <p class="address-line"><strong>MediBook Dermatology Clinic</strong></p>
+            <p class="address-line">45 Medical Center Blvd, 3rd Floor, Suite 304</p>
+            <p class="address-line">Fifth Settlement, New Cairo, Egypt</p>
+          </div>
+
+          <div class="contact-links-grid">
+            <a href="tel:+201234567890" class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-text">
+                <span class="contact-lbl">Call Clinic</span>
+                <span class="contact-val">+20 123 456 7890</span>
+              </div>
+            </a>
+
+            <a href="mailto:info@medibook.com" class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-text">
+                <span class="contact-lbl">Email Inquiries</span>
+                <span class="contact-val">info&#64;medibook.com</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Map Preview Banner -->
+          <div class="map-preview">
+            <div class="map-overlay">
+              <span class="map-pin">📍</span>
+              <p class="map-text">Cairo Medical Center &bull; Free Patient Parking Available</p>
+            </div>
+          </div>
+        </div>
+
+        <a routerLink="/book" class="btn-location-book">Book an Appointment Now</a>
+      </div>
+    </div>
+  </div>
+</section>
