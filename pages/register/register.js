@@ -135,16 +135,102 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isValid) return;
 
-      // Simulate Account Creation Request
+      // --- Local Users Store Helper ---
+      const USERS_STORAGE_KEY = 'hassan_derma_registered_users';
+
+      function getLocalRegisteredUsers() {
+        try {
+          const data = localStorage.getItem(USERS_STORAGE_KEY);
+          if (data) return JSON.parse(data);
+          const defaults = [
+            { id: 1, name: 'Dr. Ahmed Hassan', email: 'doctor@gmail.com', password: 'doctor123', role: 'doctor', phone: '+20 123 456 7890' },
+            { id: 2, name: 'Demo Patient', email: 'patient@gmail.com', password: 'password123', role: 'patient', phone: '+20 100 000 0000' }
+          ];
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(defaults));
+          return defaults;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLocalRegisteredUser(user) {
+        try {
+          const users = getLocalRegisteredUsers();
+          const existingIdx = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+          if (existingIdx >= 0) {
+            users[existingIdx] = { ...users[existingIdx], ...user };
+          } else {
+            users.push(user);
+          }
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+        } catch (e) {}
+      }
+
       setLoading(true);
 
-      setTimeout(() => {
+      try {
+        const response = await fetch('http://localhost:3000/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            phone: phoneVal,
+            password: passVal,
+            confirmPassword: confirmVal
+          })
+        });
+
+        const data = await response.json().catch(() => null);
+
+        if (response.ok && data?.success) {
+          setLoading(false);
+          showToast('Account created successfully! Redirecting to sign in...', 'success');
+          saveLocalRegisteredUser({
+            name: nameVal,
+            email: emailVal,
+            phone: phoneVal,
+            password: passVal,
+            role: 'patient'
+          });
+
+          setTimeout(() => {
+            window.location.href = '../login/login.html';
+          }, 1200);
+          return;
+        }
+
         setLoading(false);
+        if (response.status === 409 || (data?.message && (data.message.toLowerCase().includes('already') || data.message.toLowerCase().includes('in use') || data.message.toLowerCase().includes('exists')))) {
+          showToast('This email is already registered. Please login instead.', 'error');
+          return;
+        }
+
+        showToast(data?.message || 'Registration failed. Please check your details.', 'error');
+      } catch (networkErr) {
+        // Offline / Demo fallback
+        setLoading(false);
+        const localUsers = getLocalRegisteredUsers();
+        const existing = localUsers.find(u => u.email.toLowerCase() === emailVal.toLowerCase());
+
+        if (existing) {
+          showToast('This email is already registered. Please login instead.', 'error');
+          return;
+        }
+
+        saveLocalRegisteredUser({
+          name: nameVal,
+          email: emailVal,
+          phone: phoneVal,
+          password: passVal,
+          role: 'patient'
+        });
+
         showToast('Account created successfully! Redirecting to sign in...', 'success');
         setTimeout(() => {
           window.location.href = '../login/login.html';
-        }, 1500);
-      }, 1400);
+        }, 1200);
+      }
     });
   }
 

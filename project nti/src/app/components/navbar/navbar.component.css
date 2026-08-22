@@ -129,6 +129,17 @@
   border-color: var(--primary-teal-dark);
 }
 
+.btn-logout {
+  background-color: #dc3545;
+  color: #fff;
+  border: 1px solid #dc3545;
+}
+
+.btn-logout:hover {
+  background-color: #bb2d3b;
+  border-color: #bb2d3b;
+}
+
 /* Mobile Toggle */
 .menu-toggle {
   display: none;

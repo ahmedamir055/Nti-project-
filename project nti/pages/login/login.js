@@ -39,9 +39,40 @@ document.addEventListener('DOMContentLoaded', () => {
   emailInput?.addEventListener('input', () => clearError(emailInput, emailError));
   passwordInput?.addEventListener('input', () => clearError(passwordInput, passwordError));
 
+  // --- Local Users Store Helper ---
+  const USERS_STORAGE_KEY = 'hassan_derma_registered_users';
+
+  function getLocalRegisteredUsers() {
+    try {
+      const data = localStorage.getItem(USERS_STORAGE_KEY);
+      if (data) return JSON.parse(data);
+      const defaults = [
+        { id: 1, name: 'Dr. Ahmed Hassan', email: 'doctor@gmail.com', password: 'doctor123', role: 'doctor', phone: '+20 123 456 7890' },
+        { id: 2, name: 'Demo Patient', email: 'patient@gmail.com', password: 'password123', role: 'patient', phone: '+20 100 000 0000' }
+      ];
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(defaults));
+      return defaults;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveLocalRegisteredUser(user) {
+    try {
+      const users = getLocalRegisteredUsers();
+      const existingIdx = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+      if (existingIdx >= 0) {
+        users[existingIdx] = { ...users[existingIdx], ...user };
+      } else {
+        users.push(user);
+      }
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (e) {}
+  }
+
   // --- Form Submission & Validation ---
   if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const emailVal = emailInput ? emailInput.value.trim() : '';
@@ -72,13 +103,79 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isValid) return;
 
-      // Simulate Sign-in Network Request
       setLoading(true);
 
-      setTimeout(() => {
+      try {
+        const response = await fetch('http://localhost:3000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailVal, password: passVal })
+        });
+
+        const data = await response.json().catch(() => null);
+
+        if (response.ok && data?.success) {
+          setLoading(false);
+          const isDoc = data.data?.patient?.role === 'doctor' || emailVal.toLowerCase().includes('doctor') || emailVal.toLowerCase().includes('admin');
+          showToast(isDoc ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Login successful.', 'success');
+
+          if (data.data?.token) {
+            localStorage.setItem('hassan_derma_jwt_token', data.data.token);
+            localStorage.setItem('hassan_derma_current_user', JSON.stringify(data.data.patient));
+            saveLocalRegisteredUser({ ...data.data.patient, password: passVal });
+          }
+
+          setTimeout(() => {
+            if (isDoc) {
+              window.location.href = '../admin/admin.html';
+            } else {
+              window.location.href = '../../index.html';
+            }
+          }, 1000);
+          return;
+        }
+
         setLoading(false);
-        showToast('Welcome back! Logging into patient dashboard...', 'success');
-      }, 1200);
+        if (response.status === 404 || (data?.message && (data.message.toLowerCase().includes('not registered') || data.message.toLowerCase().includes('no account') || data.message.toLowerCase().includes('create an account')))) {
+          showToast('This email is not registered. Please register first.', 'error');
+          return;
+        }
+
+        if (response.status === 401 || (data?.message && (data.message.toLowerCase().includes('password') || data.message.toLowerCase().includes('credential')))) {
+          showToast('Incorrect password. Please try again.', 'error');
+          return;
+        }
+
+        showToast(data?.message || 'Login failed. Please verify your credentials.', 'error');
+      } catch (networkErr) {
+        // Offline / Demo fallback
+        setLoading(false);
+        const users = getLocalRegisteredUsers();
+        const found = users.find(u => u.email.toLowerCase() === emailVal.toLowerCase());
+
+        if (!found) {
+          showToast('This email is not registered. Please register first.', 'error');
+          return;
+        }
+
+        if (found.password && found.password !== passVal) {
+          showToast('Incorrect password. Please try again.', 'error');
+          return;
+        }
+
+        const isDoc = found.role === 'doctor' || emailVal.toLowerCase().includes('doctor') || emailVal.toLowerCase().includes('admin');
+        localStorage.setItem('hassan_derma_jwt_token', 'offline_token_' + Date.now());
+        localStorage.setItem('hassan_derma_current_user', JSON.stringify(found));
+        showToast(isDoc ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Login successful.', 'success');
+
+        setTimeout(() => {
+          if (isDoc) {
+            window.location.href = '../admin/admin.html';
+          } else {
+            window.location.href = '../../index.html';
+          }
+        }, 1000);
+      }
     });
   }
 

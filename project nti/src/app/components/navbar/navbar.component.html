@@ -41,8 +41,16 @@
       </ul>
 
       <div class="nav-actions">
-        <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
-        <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+        <!-- Show Login & Register when NOT logged in -->
+        <ng-container *ngIf="!authService.isLoggedIn()">
+          <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
+          <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+        </ng-container>
+
+        <!-- Show Logout when logged in -->
+        <ng-container *ngIf="authService.isLoggedIn()">
+          <button class="btn btn-logout" (click)="logout()">Logout</button>
+        </ng-container>
       </div>
     </div>
   </div>

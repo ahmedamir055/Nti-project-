@@ -67,17 +67,20 @@ export class LoginComponent {
       },
       error: (err) => {
         this.isLoading = false;
-        // Fallback for demo if offline
-        const isDoc = emailVal.toLowerCase().includes('admin') || emailVal.toLowerCase().includes('doctor');
-        if (isDoc) {
-          this.authService.setSession('jwt_demo_token', { id: 1, name: 'Dr. Ahmed Hassan', email: emailVal, role: 'doctor' });
-          this.showToast('Welcome Dr. Ahmed! Opening Clinic Admin Portal...', 'success');
-          setTimeout(() => this.router.navigate(['/admin']), 800);
+        const status = err?.status;
+        const msg = err?.error?.message;
+
+        if (status === 404 || (msg && (msg.toLowerCase().includes('not registered') || msg.toLowerCase().includes('no account') || msg.toLowerCase().includes('create an account')))) {
+          this.showToast(msg || 'This email is not registered. Please register first.', 'error');
           return;
         }
 
-        const msg = err?.error?.message || 'Login failed. Please verify your credentials.';
-        this.showToast(msg, 'error');
+        if (status === 401 || (msg && (msg.toLowerCase().includes('password') || msg.toLowerCase().includes('credential')))) {
+          this.showToast(msg || 'Incorrect password. Please try again.', 'error');
+          return;
+        }
+
+        this.showToast(msg || 'Login failed. Please verify your credentials.', 'error');
       }
     });
   }

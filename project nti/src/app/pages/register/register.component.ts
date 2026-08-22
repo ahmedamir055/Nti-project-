@@ -112,8 +112,13 @@ export class RegisterComponent {
       },
       error: (err) => {
         this.isLoading = false;
-        const msg = err?.error?.message || 'Registration failed. Please check your data.';
-        this.showToast(msg, 'error');
+        const status = err?.status;
+        const msg = err?.error?.message;
+        if (status === 409 || (msg && (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('in use') || msg.toLowerCase().includes('exists')))) {
+          this.showToast(msg || 'This email is already registered. Please login instead.', 'error');
+          return;
+        }
+        this.showToast(msg || 'Registration failed. Please check your data.', 'error');
       }
     });
   }

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -22,7 +23,8 @@ export class LoginComponent {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
     // Initialize form with validation rules
     this.loginForm = this.fb.group({
@@ -54,12 +56,41 @@ export class LoginComponent {
     }
 
     this.isLoading = true;
+    const emailVal = (this.loginForm.value.email || '').trim();
+    const passVal = this.loginForm.value.password;
 
-    // Simulate API login request
-    setTimeout(() => {
-      this.isLoading = false;
-      this.showToast('Welcome back! Logging into patient dashboard...', 'success');
-    }, 1200);
+    this.authService.login({ email: emailVal, password: passVal }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        const isDoctor = res.data?.patient?.role === 'doctor' || emailVal.toLowerCase().includes('doctor') || emailVal.toLowerCase().includes('admin');
+        this.showToast(isDoctor ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Login successful.', 'success');
+
+        setTimeout(() => {
+          if (isDoctor) {
+            this.router.navigate(['/admin']);
+          } else {
+            this.router.navigate(['/home']);
+          }
+        }, 800);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        const status = err?.status;
+        const msg = err?.error?.message;
+
+        if (status === 404 || (msg && (msg.toLowerCase().includes('not registered') || msg.toLowerCase().includes('no account') || msg.toLowerCase().includes('create an account')))) {
+          this.showToast(msg || 'This email is not registered. Please register first.', 'error');
+          return;
+        }
+
+        if (status === 401 || (msg && (msg.toLowerCase().includes('password') || msg.toLowerCase().includes('credential')))) {
+          this.showToast(msg || 'Incorrect password. Please try again.', 'error');
+          return;
+        }
+
+        this.showToast(msg || 'Login failed. Please verify your credentials.', 'error');
+      }
+    });
   }
 
   // Show a temporary toast message

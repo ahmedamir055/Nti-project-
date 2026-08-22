@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 // Custom validator to check that password and confirmPassword match
 export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -35,7 +36,8 @@ export class RegisterComponent {
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {
     // Initialize registration form with validation rules
     this.registerForm = this.fb.group(
@@ -101,17 +103,33 @@ export class RegisterComponent {
     }
 
     this.isLoading = true;
+    const formVal = this.registerForm.value;
 
-    // Simulate API registration request
-    setTimeout(() => {
-      this.isLoading = false;
-      this.showToast('Account created successfully! Redirecting to sign in...', 'success');
-      
-      // Auto-navigate to login page after brief toast delay
-      setTimeout(() => {
-        this.router.navigate(['/login']);
-      }, 1500);
-    }, 1400);
+    this.authService.register({
+      name: formVal.fullName,
+      email: formVal.email,
+      phone: formVal.phone,
+      password: formVal.password,
+      confirmPassword: formVal.confirmPassword
+    }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.showToast('Account created successfully! Redirecting to sign in...', 'success');
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 1200);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        const status = err?.status;
+        const msg = err?.error?.message;
+        if (status === 409 || (msg && (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('in use') || msg.toLowerCase().includes('exists')))) {
+          this.showToast(msg || 'This email is already registered. Please login instead.', 'error');
+          return;
+        }
+        this.showToast(msg || 'Registration failed. Please check your data.', 'error');
+      }
+    });
   }
 
   // Show a temporary toast message
