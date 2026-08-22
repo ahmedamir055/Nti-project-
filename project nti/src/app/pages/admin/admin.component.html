@@ -606,7 +606,13 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let p of patientsList">
+                <tr *ngIf="patientsList.length === 0">
+                  <td colspan="7" class="text-center empty-table-cell">
+                    No patients found in directory.
+                  </td>
+                </tr>
+
+                <tr *ngFor="let p of patientsList" class="clickable-row" (click)="openPatientHistory(p)">
                   <td>
                     <div class="patient-cell-wrapper">
                       <div class="patient-avatar-letter">{{ p.name.charAt(0).toUpperCase() }}</div>
@@ -616,18 +622,21 @@
                   <td>{{ p.phone }}</td>
                   <td>{{ p.email || '—' }}</td>
                   <td>
-                    <span class="visit-count-pill">{{ p.visits }} {{ p.visits === 1 ? 'visit' : 'visits' }}</span>
+                    <span class="visit-count-pill" [class.visit-zero]="p.visits === 0" [class.visit-multiple]="p.visits > 1">
+                      {{ p.visits }} {{ p.visits === 1 ? 'visit' : 'visits' }}
+                    </span>
                   </td>
                   <td>{{ p.lastDate }}</td>
                   <td>
                     <span class="service-pill-table">{{ p.latestService }}</span>
                   </td>
-                  <td class="text-right">
+                  <td class="text-right" (click)="$event.stopPropagation()">
                     <button 
                       class="btn-action btn-action-confirm" 
-                      (click)="searchQuery = p.name; setActiveTab('appointments')"
+                      (click)="openPatientHistory(p)"
+                      title="View all visits and history for this patient"
                     >
-                      View History
+                      View Visits ({{ p.visits }})
                     </button>
                   </td>
                 </tr>
@@ -853,6 +862,97 @@
         Delete Record
       </button>
       <button type="button" class="btn-cancel" (click)="closeDetailModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- MODAL: PATIENT HISTORY & VISITS BREAKDOWN                                 -->
+<!-- ========================================================================= -->
+<div *ngIf="isPatientHistoryModalOpen && selectedPatient" class="modal-backdrop" (click)="closePatientHistory()">
+  <div class="modal-card modal-card-lg" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="patient-modal-header-row">
+          <div class="patient-avatar-lg">{{ selectedPatient.name.charAt(0).toUpperCase() }}</div>
+          <div>
+            <h3 class="modal-title">{{ selectedPatient.name }}</h3>
+            <p class="modal-subtitle">
+              📞 {{ selectedPatient.phone }} &bull; ✉️ {{ selectedPatient.email || 'No email recorded' }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <button class="modal-close-btn" (click)="closePatientHistory()">&times;</button>
+    </div>
+
+    <div class="modal-body-content">
+      <!-- Summary stats bar -->
+      <div class="patient-stats-summary-bar">
+        <div class="patient-stat-box">
+          <span class="patient-stat-num">{{ selectedPatient.visits }}</span>
+          <span class="patient-stat-label">Total Visits / Appointments</span>
+        </div>
+        <div class="patient-stat-box">
+          <span class="patient-stat-val">{{ selectedPatient.lastDate }}</span>
+          <span class="patient-stat-label">Last Consultation</span>
+        </div>
+        <div class="patient-stat-box">
+          <span class="patient-stat-val">{{ selectedPatient.latestService }}</span>
+          <span class="patient-stat-label">Latest Service</span>
+        </div>
+      </div>
+
+      <!-- Visits Table -->
+      <div class="patient-history-section">
+        <h4 class="history-section-title">Consultation & Appointment History</h4>
+
+        <div *ngIf="selectedPatient.appointments.length === 0" class="empty-state-sm">
+          <p>No appointment bookings recorded yet for this registered patient.</p>
+        </div>
+
+        <div *ngIf="selectedPatient.appointments.length > 0" class="table-responsive">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Appt ID</th>
+                <th>Date & Time</th>
+                <th>Service / Treatment</th>
+                <th>Status</th>
+                <th>Clinical Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let appt of selectedPatient.appointments">
+                <td><span class="id-tag">{{ appt.id }}</span></td>
+                <td>
+                  <strong>{{ appt.date }}</strong> &bull; {{ appt.time }}
+                </td>
+                <td><span class="service-pill-table">{{ appt.service }}</span></td>
+                <td>
+                  <span class="status-badge" [ngClass]="'badge-' + appt.status.toLowerCase()">
+                    {{ appt.status }}
+                  </span>
+                </td>
+                <td>
+                  <span class="notes-text">{{ appt.notes || '—' }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button 
+        type="button" 
+        class="btn-primary-sm"
+        (click)="closePatientHistory(); openNewModal()"
+      >
+        + Book New Visit for {{ selectedPatient.name }}
+      </button>
+      <button type="button" class="btn-cancel" (click)="closePatientHistory()">Close</button>
     </div>
   </div>
 </div>

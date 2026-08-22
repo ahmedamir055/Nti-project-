@@ -308,12 +308,26 @@ export class AppointmentService {
     const todayItems = items.filter(a => a.date === todayStr);
     const pendingCount = items.filter(a => a.status === 'Pending').length;
     const completedToday = todayItems.filter(a => a.status === 'Completed').length;
-    const uniquePatients = new Set(items.map(a => a.phone)).size;
+    
+    // Count unique patients across appointments and registered users
+    const uniquePhones = new Set(items.map(a => a.phone.trim().toLowerCase()));
+    try {
+      const regData = localStorage.getItem('hassan_derma_registered_users');
+      if (regData) {
+        const users = JSON.parse(regData);
+        if (Array.isArray(users)) {
+          users.filter(u => u.role !== 'doctor').forEach(u => {
+            if (u.phone) uniquePhones.add(u.phone.trim().toLowerCase());
+            else if (u.email) uniquePhones.add(u.email.trim().toLowerCase());
+          });
+        }
+      }
+    } catch {}
 
     return {
       totalToday: todayItems.length,
       pendingCount,
-      totalPatients: Math.max(uniquePatients, 1280),
+      totalPatients: uniquePhones.size || items.length,
       completedToday
     };
   }

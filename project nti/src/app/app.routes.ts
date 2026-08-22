@@ -12,8 +12,9 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'home', component: HomeComponent },
 
-  // 2. Doctor Profile Page route
+  // 2. Doctor Profile / About Page route
   { path: 'doctors', component: DoctorPageComponent },
+  { path: 'about', component: DoctorPageComponent },
 
   // 3. Contact & Appointment Booking routes
   { path: 'contact', component: ContactBookingComponent },

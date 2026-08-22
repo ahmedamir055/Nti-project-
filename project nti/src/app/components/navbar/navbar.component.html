@@ -26,32 +26,33 @@
       </svg>
     </button>
 
-    <!-- Navigation Links & Action Buttons -->
+    <!-- Navigation Links (Center) -->
     <div class="navbar-content" [class.is-open]="isMenuOpen">
       <ul class="nav-links">
         <li>
           <a routerLink="/home" routerLinkActive="active" (click)="isMenuOpen = false">Home</a>
         </li>
         <li>
-          <a routerLink="/doctors" routerLinkActive="active" (click)="isMenuOpen = false">Doctors</a>
+          <a routerLink="/doctors" routerLinkActive="active" (click)="isMenuOpen = false">About</a>
         </li>
         <li>
           <a routerLink="/contact" routerLinkActive="active" (click)="isMenuOpen = false">Contact</a>
         </li>
       </ul>
+    </div>
 
-      <div class="nav-actions">
-        <!-- Show Login & Register when NOT logged in -->
-        <ng-container *ngIf="!authService.isLoggedIn()">
-          <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
-          <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
-        </ng-container>
+    <!-- Action Buttons (Right) -->
+    <div class="nav-actions">
+      <!-- Show Login & Register when NOT logged in -->
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
+        <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+      </ng-container>
 
-        <!-- Show Logout when logged in -->
-        <ng-container *ngIf="authService.isLoggedIn()">
-          <button class="btn btn-logout" (click)="logout()">Logout</button>
-        </ng-container>
-      </div>
+      <!-- Show Logout when logged in -->
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <button class="btn btn-logout" (click)="logout()">Logout</button>
+      </ng-container>
     </div>
   </div>
 </nav>

@@ -1602,6 +1602,121 @@
   }
 }
 
+/* ==========================================================================
+   PATIENT HISTORY MODAL & VISIT METRICS
+   ========================================================================== */
+.modal-card-lg {
+  max-width: 780px !important;
+  width: 90vw;
+}
+
+.patient-modal-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.patient-avatar-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+  color: #FFFFFF;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.patient-stats-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.patient-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.patient-stat-num {
+  font-family: 'Manrope', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F766E;
+  line-height: 1;
+}
+
+.patient-stat-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.patient-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.patient-history-section {
+  margin-top: 12px;
+}
+
+.history-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 12px;
+}
+
+.visit-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #CCFBF1;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+
+.visit-count-pill.visit-zero {
+  background: #F1F5F9;
+  color: #64748B;
+  border-color: #CBD5E1;
+}
+
+.visit-count-pill.visit-multiple {
+  background: #E0E7FF;
+  color: #4338CA;
+  border-color: #C7D2FE;
+}
+
+.empty-state-sm {
+  padding: 24px;
+  text-align: center;
+  color: #64748B;
+  background: #F8FAFC;
+  border-radius: 8px;
+  border: 1px dashed #CBD5E1;
+}
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;

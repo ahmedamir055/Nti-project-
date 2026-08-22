@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { AppointmentService } from '../../services/appointment.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-contact-booking',
@@ -13,12 +14,23 @@ import { AppointmentService } from '../../services/appointment.service';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
-export class ContactBookingComponent {
+export class ContactBookingComponent implements OnInit {
   bookingForm: FormGroup;
   isLoading = false;
   isBookedSuccess = false;
   toastMessage: string | null = null;
   toastType: 'success' | 'error' = 'success';
+
+  readonly clinicServices = [
+    'General Dermatology Consultation',
+    'Acne & Scar Laser Treatment',
+    'Hydrafacial & Deep Skin Cleansing',
+    'Hair Loss & PRP Therapy',
+    'Botox & Anti-Aging Consultation',
+    'Chemical Peeling (TCA 15%)',
+    'Eczema & Psoriasis Follow-up',
+    'Skin Pigmentation & Whitening'
+  ];
 
   readonly timeSlots = [
     '4:00 PM',
@@ -35,20 +47,22 @@ export class ContactBookingComponent {
 
   constructor(
     private fb: FormBuilder,
-    private appointmentService: AppointmentService
+    private appointmentService: AppointmentService,
+    private authService: AuthService
   ) {
-    // Set default date to tomorrow's date formatted as YYYY-MM-DD
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const defaultDateStr = tomorrow.toISOString().split('T')[0];
-
     this.bookingForm = this.fb.group({
       fullName: ['', [Validators.required, Validators.minLength(3)]],
       phone: ['', [Validators.required, Validators.pattern(/^[+]?[(]?[0-9]{3,4}[)]?[-\s.]?[0-9]{3,4}[-\s.]?[0-9]{4,6}$/)]],
-      date: [defaultDateStr, [Validators.required]],
-      time: ['4:30 PM', [Validators.required]],
+      email: ['', [Validators.email]],
+      service: ['', [Validators.required]],
+      date: ['', [Validators.required]],
+      time: ['', [Validators.required]],
       notes: ['']
     });
+  }
+
+  ngOnInit(): void {
+    // Form fields start clean and empty by default
   }
 
   // Helper getters
@@ -58,6 +72,14 @@ export class ContactBookingComponent {
 
   get phone() {
     return this.bookingForm.get('phone');
+  }
+
+  get email() {
+    return this.bookingForm.get('email');
+  }
+
+  get service() {
+    return this.bookingForm.get('service');
   }
 
   get date() {
@@ -75,31 +97,36 @@ export class ContactBookingComponent {
     }
 
     this.isLoading = true;
+    const val = this.bookingForm.value;
 
-    // Simulate booking request and save to shared service
     setTimeout(() => {
-      const val = this.bookingForm.value;
       this.appointmentService.addAppointment({
         fullName: val.fullName,
         phone: val.phone,
+        email: val.email || (this.authService.getCurrentUser()?.email || ''),
         date: val.date,
         time: val.time,
         notes: val.notes,
         status: 'Pending',
-        service: 'General Dermatology Consultation'
+        service: val.service || this.clinicServices[0]
       });
 
       this.isLoading = false;
       this.isBookedSuccess = true;
-      this.showToast('Appointment booked successfully! We will contact you to confirm.', 'success');
-    }, 800);
+      this.showToast('Appointment booked successfully! Our clinic will confirm shortly.', 'success');
+    }, 600);
   }
 
   resetBooking(): void {
     this.isBookedSuccess = false;
     this.bookingForm.reset({
-      date: new Date().toISOString().split('T')[0],
-      time: '4:30 PM'
+      fullName: '',
+      phone: '',
+      email: '',
+      service: '',
+      date: '',
+      time: '',
+      notes: ''
     });
   }
 

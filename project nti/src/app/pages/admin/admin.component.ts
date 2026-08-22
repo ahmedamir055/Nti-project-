@@ -155,12 +155,41 @@ export class AdminComponent implements OnInit, OnDestroy {
       .sort((a, b) => a.time.localeCompare(b.time));
   }
 
-  // Unique registered patients extracted from appointment records
-  get patientsList(): { name: string; phone: string; email?: string; visits: number; lastDate: string; latestService: string }[] {
-    const map = new Map<string, { name: string; phone: string; email?: string; visits: number; lastDate: string; latestService: string }>();
+  // Patient history modal state
+  isPatientHistoryModalOpen = false;
+  selectedPatient: {
+    name: string;
+    phone: string;
+    email?: string;
+    visits: number;
+    lastDate: string;
+    latestService: string;
+    appointments: Appointment[];
+  } | null = null;
 
+  // Unique registered and booked patients directory
+  get patientsList(): {
+    name: string;
+    phone: string;
+    email?: string;
+    visits: number;
+    lastDate: string;
+    latestService: string;
+    appointments: Appointment[];
+  }[] {
+    const map = new Map<string, {
+      name: string;
+      phone: string;
+      email?: string;
+      visits: number;
+      lastDate: string;
+      latestService: string;
+      appointments: Appointment[];
+    }>();
+
+    // 1. Collect all patients who have appointment bookings
     for (const appt of this.appointments) {
-      const key = appt.phone.trim();
+      const key = (appt.phone || appt.email || appt.fullName).trim().toLowerCase();
       if (!map.has(key)) {
         map.set(key, {
           name: appt.fullName,
@@ -168,11 +197,13 @@ export class AdminComponent implements OnInit, OnDestroy {
           email: appt.email,
           visits: 1,
           lastDate: appt.date,
-          latestService: appt.service
+          latestService: appt.service,
+          appointments: [appt]
         });
       } else {
         const entry = map.get(key)!;
         entry.visits += 1;
+        entry.appointments.push(appt);
         if (appt.date > entry.lastDate) {
           entry.lastDate = appt.date;
           entry.latestService = appt.service;
@@ -180,12 +211,55 @@ export class AdminComponent implements OnInit, OnDestroy {
       }
     }
 
+    // 2. Also merge registered patients from system accounts
+    try {
+      const regData = localStorage.getItem('hassan_derma_registered_users');
+      if (regData) {
+        const registeredUsers: any[] = JSON.parse(regData);
+        if (Array.isArray(registeredUsers)) {
+          registeredUsers.filter(u => u.role !== 'doctor').forEach(user => {
+            const key = (user.phone || user.email || user.name || '').trim().toLowerCase();
+            if (key && !map.has(key)) {
+              map.set(key, {
+                name: user.name,
+                phone: user.phone || '—',
+                email: user.email,
+                visits: 0,
+                lastDate: 'No visits yet',
+                latestService: 'Registered Account',
+                appointments: []
+              });
+            } else if (key && map.has(key)) {
+              const existing = map.get(key)!;
+              if (!existing.email && user.email) existing.email = user.email;
+              if (existing.phone === '—' && user.phone) existing.phone = user.phone;
+            }
+          });
+        }
+      }
+    } catch {}
+
     const list = Array.from(map.values());
     if (this.searchQuery.trim()) {
       const q = this.searchQuery.toLowerCase();
-      return list.filter(p => p.name.toLowerCase().includes(q) || p.phone.includes(q) || (p.email && p.email.toLowerCase().includes(q)));
+      return list.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.phone.toLowerCase().includes(q) ||
+        (p.email && p.email.toLowerCase().includes(q))
+      );
     }
     return list;
+  }
+
+  // Open Patient History Modal
+  openPatientHistory(patient: any): void {
+    this.selectedPatient = patient;
+    this.isPatientHistoryModalOpen = true;
+  }
+
+  closePatientHistory(): void {
+    this.isPatientHistoryModalOpen = false;
+    this.selectedPatient = null;
   }
 
   // Change appointment status
