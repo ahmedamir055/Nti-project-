@@ -1,0 +1,287 @@
+<div class="login-wrapper">
+  <!-- Left Branded Panel -->
+  <aside class="left-panel">
+    <!-- Brand Header -->
+    <div class="brand-header">
+      <div class="logo-icon-box">
+        <!-- Activity/Pulse Icon -->
+        <svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <span class="brand-name">Hassan Derma</span>
+    </div>
+
+    <!-- Hero Message Content -->
+    <div class="hero-content">
+      <div class="welcome-badge register-badge">
+        <span>JOIN PATIENT PORTAL</span>
+      </div>
+      <h1 class="hero-title">Your skin health, our priority.</h1>
+      <p class="hero-description">
+        Create an account to quickly book appointments, communicate securely with Dr. Ahmed, and track your clinical skin improvement treatments.
+      </p>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="brand-footer">
+      <span>Cairo Clinical Center · Dr. Ahmed Hassan</span>
+    </div>
+  </aside>
+
+  <!-- Right Form Panel -->
+  <main class="right-panel">
+    <!-- Registration Card -->
+    <div class="login-card register-card">
+      <div class="card-header">
+        <h2 class="form-title">Create Account</h2>
+        <p class="form-subtitle">Enter your details to join the patient portal.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+        <div class="form-fields">
+          <!-- Full Name -->
+          <div class="input-group">
+            <label for="fullName" class="input-label">Full Name</label>
+            <div class="input-box-wrapper">
+              <input 
+                type="text" 
+                id="fullName" 
+                formControlName="fullName"
+                class="input-field" 
+                [class.input-error]="fullName?.invalid && (fullName?.dirty || fullName?.touched)"
+                placeholder="e.g. Patrick Bateman" 
+                autocomplete="name"
+              >
+              <div class="input-icon-right">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+            </div>
+            @if (fullName?.invalid && (fullName?.dirty || fullName?.touched)) {
+              <span class="error-message active">
+                @if (fullName?.errors?.['required']) {
+                  Full name is required.
+                } @else if (fullName?.errors?.['minlength']) {
+                  Please enter your full name (at least 3 characters).
+                }
+              </span>
+            }
+          </div>
+
+          <!-- Email and Phone 2-Column Row -->
+          <div class="form-row-2col">
+            <!-- Email Address -->
+            <div class="input-group">
+              <label for="regEmail" class="input-label">Email Address</label>
+              <div class="input-box-wrapper">
+                <input 
+                  type="email" 
+                  id="regEmail" 
+                  formControlName="email"
+                  class="input-field" 
+                  [class.input-error]="email?.invalid && (email?.dirty || email?.touched)"
+                  placeholder="e.g. patrick@gmail.com" 
+                  autocomplete="email"
+                >
+                <div class="input-icon-right">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+              </div>
+              @if (email?.invalid && (email?.dirty || email?.touched)) {
+                <span class="error-message active">
+                  @if (email?.errors?.['required']) {
+                    Email address is required.
+                  } @else if (email?.errors?.['email']) {
+                    Please enter a valid email.
+                  }
+                </span>
+              }
+            </div>
+
+            <!-- Phone Number -->
+            <div class="input-group">
+              <label for="regPhone" class="input-label">Phone Number</label>
+              <div class="input-box-wrapper">
+                <input 
+                  type="tel" 
+                  id="regPhone" 
+                  formControlName="phone"
+                  class="input-field" 
+                  [class.input-error]="phone?.invalid && (phone?.dirty || phone?.touched)"
+                  placeholder="e.g. +20 100 123 4567" 
+                  autocomplete="tel"
+                >
+                <div class="input-icon-right">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+              </div>
+              @if (phone?.invalid && (phone?.dirty || phone?.touched)) {
+                <span class="error-message active">
+                  @if (phone?.errors?.['required']) {
+                    Phone number is required.
+                  } @else {
+                    Enter a valid phone number.
+                  }
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Password & Confirm Password 2-Column Row -->
+          <div class="form-row-2col">
+            <!-- Password -->
+            <div class="input-group">
+              <label for="regPassword" class="input-label">Password</label>
+              <div class="input-box-wrapper">
+                <input 
+                  [type]="showPassword ? 'text' : 'password'" 
+                  id="regPassword" 
+                  formControlName="password"
+                  class="input-field" 
+                  [class.input-error]="password?.invalid && (password?.dirty || password?.touched)"
+                  placeholder="••••••••" 
+                  autocomplete="new-password"
+                >
+                <button 
+                  type="button" 
+                  class="toggle-password-btn" 
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                >
+                  @if (!showPassword) {
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  } @else {
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  }
+                </button>
+              </div>
+              @if (password?.invalid && (password?.dirty || password?.touched)) {
+                <span class="error-message active">
+                  @if (password?.errors?.['required']) {
+                    Password is required.
+                  } @else if (password?.errors?.['minlength']) {
+                    Must be at least 8 chars.
+                  }
+                </span>
+              }
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group">
+              <label for="regConfirmPassword" class="input-label">Confirm Password</label>
+              <div class="input-box-wrapper">
+                <input 
+                  [type]="showConfirmPassword ? 'text' : 'password'" 
+                  id="regConfirmPassword" 
+                  formControlName="confirmPassword"
+                  class="input-field" 
+                  [class.input-error]="(confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)) || hasPasswordMismatch"
+                  placeholder="••••••••" 
+                  autocomplete="new-password"
+                >
+                <button 
+                  type="button" 
+                  class="toggle-password-btn" 
+                  (click)="toggleConfirmPasswordVisibility()"
+                  [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'"
+                >
+                  @if (!showConfirmPassword) {
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  } @else {
+                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  }
+                </button>
+              </div>
+              @if (confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)) {
+                <span class="error-message active">
+                  Please confirm your password.
+                </span>
+              } @else if (hasPasswordMismatch) {
+                <span class="error-message active">
+                  Passwords do not match.
+                </span>
+              }
+            </div>
+          </div>
+
+          <!-- Terms & Conditions Checkbox -->
+          <div class="checkbox-group">
+            <label class="custom-checkbox-container">
+              <input type="checkbox" id="termsCheck" formControlName="agreeTerms">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="checkbox-label-text">
+                I agree to the <a href="#terms" class="terms-link">Terms of Service</a> & <a href="#privacy" class="terms-link">Privacy Policy</a>
+              </span>
+            </label>
+            @if (agreeTerms?.invalid && (agreeTerms?.dirty || agreeTerms?.touched)) {
+              <span class="error-message active">
+                You must agree to the Terms of Service & Privacy Policy.
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Actions: Submit Button & Sign In Link -->
+        <div class="form-actions">
+          <button type="submit" class="submit-button" [disabled]="isLoading">
+            @if (!isLoading) {
+              <span class="btn-text">Create Account</span>
+            } @else {
+              <div class="spinner"></div>
+            }
+          </button>
+
+          <div class="register-row">
+            <span class="register-prompt">Already have an account?</span>
+            <a routerLink="/login" class="register-link">Sign In</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- Toast Notification -->
+@if (toastMessage) {
+  <div class="toast-container" aria-live="polite">
+    <div class="toast" [class.toast-error]="toastType === 'error'">
+      @if (toastType === 'success') {
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      }
+      <span>{{ toastMessage }}</span>
+    </div>
+  </div>
+}

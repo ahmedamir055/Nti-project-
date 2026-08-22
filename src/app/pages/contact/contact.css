@@ -1,0 +1,32 @@
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 25px;
+  color: white;
+  direction: rtl;
+  text-align: right;
+}
+.profile {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+h1 {
+  color: #38bdf8;
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+p {
+  color: #cdb5e1;
+  margin: 0;
+}
+.contact-info {
+  list-style: none;
+  padding: 0;
+  line-height: 2.2;
+  color: #e2e8f0;
+}
+.contact-info strong {
+  color: #38bdf8;
+}
