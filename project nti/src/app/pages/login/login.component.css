@@ -534,3 +534,33 @@
     font-size: 24px;
   }
 }
+
+/* --- Admin Notice Banner --- */
+.admin-notice-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  border-radius: 10px;
+  color: #92400E;
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.admin-notice-banner .notice-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.admin-notice-banner .notice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+

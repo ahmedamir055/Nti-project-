@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -11,21 +11,31 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   showPassword = false;
   isLoading = false;
+  isUnauthorizedNotice = false;
   toastMessage: string | null = null;
   toastType: 'success' | 'error' = 'success';
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private route: ActivatedRoute,
     private authService: AuthService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
+    });
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      if (params['unauthorized'] === 'true' || params['returnUrl']?.includes('admin')) {
+        this.isUnauthorizedNotice = true;
+      }
     });
   }
 
@@ -40,6 +50,8 @@ export class LoginComponent {
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
+
+
 
   onSubmit(): void {
     if (this.loginForm.invalid) {
@@ -57,8 +69,12 @@ export class LoginComponent {
         const isDoctor = res.data?.patient?.role === 'doctor' || emailVal.toLowerCase().includes('doctor') || emailVal.toLowerCase().includes('admin');
         this.showToast(isDoctor ? 'Welcome Dr. Ahmed! Opening Clinic Admin Portal...' : 'Welcome back! Login successful.', 'success');
 
+        const returnUrl = this.route.snapshot.queryParams['returnUrl'];
+
         setTimeout(() => {
-          if (isDoctor) {
+          if (returnUrl) {
+            this.router.navigateByUrl(returnUrl);
+          } else if (isDoctor) {
             this.router.navigate(['/admin']);
           } else {
             this.router.navigate(['/home']);

@@ -139,3 +139,5 @@ export class ContactBookingComponent implements OnInit {
     }, 4000);
   }
 }
+
+export { ContactBookingComponent as ContactComponent };

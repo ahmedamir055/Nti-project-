@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } 
 import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AppointmentService, Appointment, AdminStats } from '../../services/appointment.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-admin',
@@ -77,6 +78,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   constructor(
     private appointmentService: AppointmentService,
+    private authService: AuthService,
     private fb: FormBuilder,
     private router: Router
   ) {
@@ -363,11 +365,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Admin Logout
   handleLogout(): void {
-    try {
-      localStorage.removeItem('currentUser');
-    } catch (e) {
-      console.warn('LocalStorage error:', e);
-    }
+    this.authService.logout();
     this.showToast('Logging out of Admin Portal...', 'info');
     setTimeout(() => {
       this.router.navigate(['/login']);

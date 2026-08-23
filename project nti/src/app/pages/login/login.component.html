@@ -21,6 +21,8 @@
       <p class="hero-description">
         Access your personalized medical records, view test results, and manage your upcoming dermatology sessions with Dr. Ahmed Hassan.
       </p>
+
+
     </div>
 
     <!-- Footer Info -->
@@ -33,9 +35,18 @@
   <main class="right-panel">
     <!-- Login Card -->
     <div class="login-card">
+      <!-- Unauthorized banner if redirected from /admin -->
+      <div *ngIf="isUnauthorizedNotice" class="admin-notice-banner">
+        <div class="notice-icon">🔒</div>
+        <div class="notice-text">
+          <strong>Doctor Access Required:</strong>
+          <span>Please sign in with your Doctor / Admin account to access the Clinic Admin Portal.</span>
+        </div>
+      </div>
+
       <div class="card-header">
         <h2 class="form-title">Sign In</h2>
-        <p class="form-subtitle">Enter your credentials to access your patient dashboard.</p>
+        <p class="form-subtitle">Enter your credentials to access your dashboard.</p>
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
@@ -50,7 +61,7 @@
                 formControlName="email"
                 class="input-field" 
                 [class.input-error]="email?.invalid && (email?.dirty || email?.touched)"
-                placeholder="e.g. patrick@gmail.com" 
+                placeholder="e.g. doctor@gmail.com" 
                 autocomplete="email"
               >
               <div class="input-icon-right email-icon">
@@ -129,6 +140,8 @@
               <div class="spinner"></div>
             }
           </button>
+
+
 
           <div class="register-row">
             <span class="register-prompt">Don't have an account?</span>

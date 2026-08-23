@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const regBtnSpinner = document.getElementById('regBtnSpinner');
   const toastContainer = document.getElementById('toastContainer');
 
-  // --- Password Visibility Toggles ---
   const togglePasswordBtns = document.querySelectorAll('.toggle-password-btn');
   togglePasswordBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -50,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- Real-time error clearing ---
   nameInput?.addEventListener('input', () => clearError(nameInput, nameError));
   emailInput?.addEventListener('input', () => clearError(emailInput, emailError));
   phoneInput?.addEventListener('input', () => clearError(phoneInput, phoneError));
@@ -58,7 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
   confirmPassInput?.addEventListener('input', () => clearError(confirmPassInput, confirmError));
   termsCheck?.addEventListener('change', () => clearError(null, termsError));
 
-  // --- Form Submission & Validation ---
   if (registerForm) {
     registerForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -70,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const passVal = passwordInput ? passwordInput.value : '';
       const confirmVal = confirmPassInput ? confirmPassInput.value : '';
 
-      // Validate Full Name
       if (!nameVal) {
         showError(nameInput, nameError, 'Full name is required.');
         isValid = false;
@@ -81,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
         clearError(nameInput, nameError);
       }
 
-      // Validate Email
       if (!emailVal) {
         showError(emailInput, emailError, 'Email address is required.');
         isValid = false;
@@ -92,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
         clearError(emailInput, emailError);
       }
 
-      // Validate Phone Number
       if (!phoneVal) {
         showError(phoneInput, phoneError, 'Phone number is required.');
         isValid = false;
@@ -103,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
         clearError(phoneInput, phoneError);
       }
 
-      // Validate Password
       if (!passVal) {
         showError(passwordInput, passwordError, 'Password is required.');
         isValid = false;
@@ -114,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
         clearError(passwordInput, passwordError);
       }
 
-      // Validate Confirm Password
       if (!confirmVal) {
         showError(confirmPassInput, confirmError, 'Please confirm your password.');
         isValid = false;
@@ -125,7 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
         clearError(confirmPassInput, confirmError);
       }
 
-      // Validate Terms Checkbox
       if (termsCheck && !termsCheck.checked) {
         showError(null, termsError, 'You must agree to the Terms of Service & Privacy Policy.');
         isValid = false;
@@ -135,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isValid) return;
 
-      // --- Local Users Store Helper ---
       const USERS_STORAGE_KEY = 'hassan_derma_registered_users';
 
       function getLocalRegisteredUsers() {
@@ -208,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showToast(data?.message || 'Registration failed. Please check your details.', 'error');
       } catch (networkErr) {
-        // Offline / Demo fallback
         setLoading(false);
         const localUsers = getLocalRegisteredUsers();
         const existing = localUsers.find(u => u.email.toLowerCase() === emailVal.toLowerCase());
@@ -234,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Helper Functions ---
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }

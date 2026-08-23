@@ -3,7 +3,6 @@
    Dedicated styles for the patient registration view
    ========================================================================== */
 
-/* --- CSS Variables & Design Tokens --- */
 :root {
   --primary-teal: #0F766E;
   --primary-teal-dark: #0d655f;
@@ -31,7 +30,6 @@
   --radius-badge: 100px;
 }
 
-/* --- Base Resets --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -48,7 +46,6 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* --- Layout Container --- */
 .login-wrapper {
   display: flex;
   flex-direction: row;
@@ -93,7 +90,6 @@ html, body {
   pointer-events: none;
 }
 
-/* --- Brand Header --- */
 .brand-header {
   display: flex;
   flex-direction: row;
@@ -135,7 +131,6 @@ html, body {
   letter-spacing: -0.01em;
 }
 
-/* --- Hero Content --- */
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -192,7 +187,6 @@ html, body {
   color: var(--mint-tint);
 }
 
-/* --- Brand Footer --- */
 .brand-footer {
   font-family: var(--font-body);
   font-style: normal;
@@ -219,7 +213,6 @@ html, body {
   background: var(--bg-tint);
 }
 
-/* --- Registration Form Card --- */
 .login-card {
   display: flex;
   flex-direction: column;
@@ -246,7 +239,6 @@ html, body {
   }
 }
 
-/* --- Card Header --- */
 .card-header {
   display: flex;
   flex-direction: column;
@@ -274,7 +266,6 @@ html, body {
   color: var(--text-muted);
 }
 
-/* --- Form Layout --- */
 .login-form {
   display: flex;
   flex-direction: column;
@@ -407,7 +398,6 @@ html, body {
   display: block;
 }
 
-/* --- Custom Checkbox --- */
 .checkbox-group {
   display: flex;
   flex-direction: column;
@@ -481,7 +471,6 @@ html, body {
   text-decoration: underline;
 }
 
-/* --- Form Actions --- */
 .form-actions {
   display: flex;
   flex-direction: column;
@@ -530,7 +519,6 @@ html, body {
   transform: none;
 }
 
-/* Spinner */
 .spinner {
   width: 18px;
   height: 18px;
@@ -550,7 +538,6 @@ html, body {
   display: none !important;
 }
 
-/* --- Register Row --- */
 .register-row {
   display: flex;
   flex-direction: row;
@@ -633,7 +620,6 @@ html, body {
    Responsive Adaptations
    ========================================================================== */
 
-/* Tablet & Smaller Laptops (<= 1024px) */
 @media (max-width: 1024px) {
   .left-panel {
     width: 420px;
@@ -649,7 +635,6 @@ html, body {
   }
 }
 
-/* Tablets & Mobile (<= 850px) */
 @media (max-width: 850px) {
   .login-wrapper {
     flex-direction: column;
@@ -685,7 +670,6 @@ html, body {
   }
 }
 
-/* Small Mobile (<= 580px) */
 @media (max-width: 580px) {
   .form-row-2col {
     grid-template-columns: 1fr;
