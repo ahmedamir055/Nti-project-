@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { AppointmentService, Appointment, AdminStats } from '../../services/appointment.service';
+import { AppointmentService, Appointment, AdminStats, ReviewItem } from '../../services/appointment.service';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -14,11 +14,12 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './admin.component.css'
 })
 export class AdminComponent implements OnInit, OnDestroy {
-  // Navigation tab state ('dashboard' | 'appointments' | 'patients' | 'settings')
-  activeTab: 'dashboard' | 'appointments' | 'patients' | 'settings' = 'dashboard';
+  // Navigation tab state ('dashboard' | 'appointments' | 'patients' | 'reviews' | 'settings')
+  activeTab: 'dashboard' | 'appointments' | 'patients' | 'reviews' | 'settings' = 'dashboard';
 
   // Appointment data
   appointments: Appointment[] = [];
+  reviews: ReviewItem[] = [];
   stats: AdminStats = {
     totalToday: 0,
     pendingCount: 0,
@@ -101,6 +102,12 @@ export class AdminComponent implements OnInit, OnDestroy {
         this.updateStats();
       })
     );
+
+    this.sub.add(
+      this.appointmentService.reviews$.subscribe(rList => {
+        this.reviews = rList;
+      })
+    );
   }
 
   ngOnDestroy(): void {
@@ -111,8 +118,15 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.stats = this.appointmentService.getStats();
   }
 
+  // Average review rating
+  get averageRating(): string {
+    if (this.reviews.length === 0) return '5.0';
+    const sum = this.reviews.reduce((acc, r) => acc + (r.rating || 5), 0);
+    return (sum / this.reviews.length).toFixed(1);
+  }
+
   // Switch active tab
-  setActiveTab(tab: 'dashboard' | 'appointments' | 'patients' | 'settings'): void {
+  setActiveTab(tab: 'dashboard' | 'appointments' | 'patients' | 'reviews' | 'settings'): void {
     this.activeTab = tab;
     this.isMobileSidebarOpen = false;
   }

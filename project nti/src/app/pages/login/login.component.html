@@ -49,6 +49,28 @@
         <p class="form-subtitle">Enter your credentials to access your dashboard.</p>
       </div>
 
+      <!-- Not Registered (404 Not Found) Prompt Banner -->
+      @if (notRegisteredEmailError) {
+        <div class="not-registered-alert">
+          <div class="alert-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="alert-content">
+            <div class="alert-title">Account Not Found</div>
+            <p class="alert-desc">We couldn't find an account for <strong>{{ notRegisteredEmailError }}</strong>. Would you like to create a new patient account?</p>
+            <div class="alert-actions">
+              <button type="button" class="btn-alert-register" (click)="goToRegisterWithEmail()">
+                Create a New Account &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
         <div class="form-fields">
           <!-- Email Input -->
@@ -60,7 +82,7 @@
                 id="email" 
                 formControlName="email"
                 class="input-field" 
-                [class.input-error]="email?.invalid && (email?.dirty || email?.touched)"
+                [class.input-error]="(email?.invalid && (email?.dirty || email?.touched)) || !!notRegisteredEmailError"
                 placeholder="e.g. doctor@gmail.com" 
                 autocomplete="email"
               >
@@ -71,7 +93,11 @@
                 </svg>
               </div>
             </div>
-            @if (email?.invalid && (email?.dirty || email?.touched)) {
+            @if (notRegisteredEmailError) {
+              <span class="error-message active">
+                This email is not registered. <a (click)="goToRegisterWithEmail()" class="inline-error-link">Register Here</a>
+              </span>
+            } @else if (email?.invalid && (email?.dirty || email?.touched)) {
               <span class="error-message active">
                 @if (email?.errors?.['required']) {
                   Email address is required.
@@ -94,7 +120,7 @@
                 id="password" 
                 formControlName="password"
                 class="input-field" 
-                [class.input-error]="password?.invalid && (password?.dirty || password?.touched)"
+                [class.input-error]="(password?.invalid && (password?.dirty || password?.touched)) || incorrectPasswordError"
                 placeholder="••••••••" 
                 autocomplete="current-password"
               >
@@ -119,7 +145,11 @@
                 }
               </button>
             </div>
-            @if (password?.invalid && (password?.dirty || password?.touched)) {
+            @if (incorrectPasswordError) {
+              <span class="error-message active">
+                Incorrect password. Please verify your password and try again.
+              </span>
+            } @else if (password?.invalid && (password?.dirty || password?.touched)) {
               <span class="error-message active">
                 @if (password?.errors?.['required']) {
                   Password is required.

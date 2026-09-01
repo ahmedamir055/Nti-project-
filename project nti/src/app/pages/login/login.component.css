@@ -562,5 +562,92 @@
   gap: 2px;
 }
 
+/* ==========================================================================
+   Account Not Found (404) Prompt Alert
+   ========================================================================== */
+.not-registered-alert {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  background: #F0FDFA;
+  border: 1.5px solid #5EEAD4;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+  animation: fadeInCard 0.3s ease-out;
+}
+
+.not-registered-alert .alert-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.not-registered-alert .alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.not-registered-alert .alert-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--primary-teal-dark);
+}
+
+.not-registered-alert .alert-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.not-registered-alert .alert-actions {
+  margin-top: 4px;
+}
+
+.btn-alert-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--primary-teal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+}
+
+.btn-alert-register:hover {
+  background: var(--primary-teal-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.35);
+}
+
+.inline-error-link {
+  color: var(--primary-teal);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.inline-error-link:hover {
+  color: var(--primary-teal-dark);
+}
+
 
 

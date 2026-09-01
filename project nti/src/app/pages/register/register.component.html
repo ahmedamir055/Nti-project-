@@ -38,6 +38,28 @@
         <p class="form-subtitle">Enter your details to join the patient portal.</p>
       </div>
 
+      <!-- Existing Account (409 Conflict) Prompt Banner -->
+      @if (existingEmailError) {
+        <div class="existing-account-alert">
+          <div class="alert-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="alert-content">
+            <div class="alert-title">Email Already Registered</div>
+            <p class="alert-desc">An account for <strong>{{ existingEmailError }}</strong> already exists in our system. Would you like to sign in?</p>
+            <div class="alert-actions">
+              <button type="button" class="btn-alert-login" (click)="goToLoginWithEmail()">
+                Sign In to Existing Account &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
         <div class="form-fields">
           <!-- Full Name -->
@@ -82,7 +104,7 @@
                   id="regEmail" 
                   formControlName="email"
                   class="input-field" 
-                  [class.input-error]="email?.invalid && (email?.dirty || email?.touched)"
+                  [class.input-error]="(email?.invalid && (email?.dirty || email?.touched)) || !!existingEmailError"
                   placeholder="e.g. patrick@gmail.com" 
                   autocomplete="email"
                 >
@@ -93,7 +115,11 @@
                   </svg>
                 </div>
               </div>
-              @if (email?.invalid && (email?.dirty || email?.touched)) {
+              @if (existingEmailError) {
+                <span class="error-message active">
+                  This email is already registered. <a (click)="goToLoginWithEmail()" class="inline-error-link">Sign In Instead</a>
+                </span>
+              } @else if (email?.invalid && (email?.dirty || email?.touched)) {
                 <span class="error-message active">
                   @if (email?.errors?.['required']) {
                     Email address is required.

@@ -4,12 +4,12 @@
     <a routerLink="/" class="navbar-brand">
       <div class="brand-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
       </div>
       <div class="brand-text">
-        <span class="brand-title">MediBook</span>
-        <span class="brand-subtitle">CLINIC</span>
+        <span class="brand-title">HASSAN DERMA</span>
+        <span class="brand-subtitle">CLINIC & LASER</span>
       </div>
     </a>
 
@@ -33,24 +33,54 @@
           <a routerLink="/home" routerLinkActive="active" (click)="isMenuOpen = false">Home</a>
         </li>
         <li>
-          <a routerLink="/doctors" routerLinkActive="active" (click)="isMenuOpen = false">About</a>
+          <a routerLink="/doctors" routerLinkActive="active" (click)="isMenuOpen = false">About Doctor</a>
+        </li>
+        <li>
+          <a routerLink="/book" routerLinkActive="active" (click)="isMenuOpen = false">Book Appointment</a>
+        </li>
+        <li *ngIf="authService.isLoggedIn() && !authService.isDoctor()">
+          <a routerLink="/my-appointments" routerLinkActive="active" (click)="isMenuOpen = false" class="nav-link-highlight">
+            My Appointments
+          </a>
+        </li>
+        <li *ngIf="authService.isDoctor()">
+          <a routerLink="/admin" routerLinkActive="active" (click)="isMenuOpen = false" class="nav-link-highlight">
+            Admin Portal
+          </a>
         </li>
         <li>
           <a routerLink="/contact" routerLinkActive="active" (click)="isMenuOpen = false">Contact</a>
         </li>
       </ul>
+
+      <!-- Mobile-only actions inside slide menu -->
+      <div class="mobile-actions">
+        <ng-container *ngIf="!authService.isLoggedIn()">
+          <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
+          <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+        </ng-container>
+        <ng-container *ngIf="authService.isLoggedIn()">
+          <button class="btn btn-logout" (click)="logout()">Logout</button>
+        </ng-container>
+      </div>
     </div>
 
-    <!-- Action Buttons (Right) -->
+    <!-- Desktop Action Buttons (Right) -->
     <div class="nav-actions">
       <!-- Show Login & Register when NOT logged in -->
       <ng-container *ngIf="!authService.isLoggedIn()">
-        <a routerLink="/login" class="btn btn-login" (click)="isMenuOpen = false">Login</a>
-        <a routerLink="/register" class="btn btn-register" (click)="isMenuOpen = false">Register</a>
+        <a routerLink="/login" class="btn btn-login">Login</a>
+        <a routerLink="/register" class="btn btn-register">Register</a>
       </ng-container>
 
-      <!-- Show Logout when logged in -->
+      <!-- Show User Pill + Logout when logged in -->
       <ng-container *ngIf="authService.isLoggedIn()">
+        <div class="user-profile-badge">
+          <div class="user-avatar-small">
+            {{ authService.getCurrentUser()?.name ? authService.getCurrentUser()!.name.charAt(0).toUpperCase() : 'U' }}
+          </div>
+          <span class="user-badge-name">{{ authService.getCurrentUser()?.name || 'User' }}</span>
+        </div>
         <button class="btn btn-logout" (click)="logout()">Logout</button>
       </ng-container>
     </div>

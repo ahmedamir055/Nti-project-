@@ -605,3 +605,90 @@
     font-size: 24px;
   }
 }
+
+/* ==========================================================================
+   Account Exists (409 Conflict) Prompt Alert
+   ========================================================================== */
+.existing-account-alert {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+  animation: fadeInCard 0.3s ease-out;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.alert-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: #92400E;
+}
+
+.alert-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: #78350F;
+  margin: 0;
+}
+
+.alert-actions {
+  margin-top: 4px;
+}
+
+.btn-alert-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #D97706;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+.btn-alert-login:hover {
+  background: #B45309;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.35);
+}
+
+.inline-error-link {
+  color: var(--primary-teal);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.inline-error-link:hover {
+  color: var(--primary-teal-dark);
+}

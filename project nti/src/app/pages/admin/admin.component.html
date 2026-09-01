@@ -75,6 +75,20 @@
           </svg>
           <span class="nav-label">Patients</span>
         </button>
+
+        <!-- Nav Item: Reviews & Ratings -->
+        <button 
+          type="button"
+          class="nav-item-btn" 
+          [class.active]="activeTab === 'reviews'"
+          (click)="setActiveTab('reviews')"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="nav-label">Reviews</span>
+          <span class="nav-badge" *ngIf="reviews.length > 0">{{ reviews.length }}</span>
+        </button>
       </nav>
     </div>
 
@@ -122,7 +136,7 @@
 
         <div class="header-greeting">
           <h1 class="header-title">
-            {{ activeTab === 'dashboard' ? 'Clinic Dashboard' : (activeTab === 'appointments' ? 'Appointment Management' : 'Patients Directory') }}
+            {{ activeTab === 'dashboard' ? 'Clinic Dashboard' : (activeTab === 'appointments' ? 'Appointment Management' : (activeTab === 'patients' ? 'Patients Directory' : 'Patient Reviews & Feedback')) }}
           </h1>
           <p class="header-subtitle">
             <span class="clinic-status-dot"></span>
@@ -638,6 +652,94 @@
                     >
                       View Visits ({{ p.visits }})
                     </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 4: PATIENT REVIEWS & RATINGS                                      -->
+      <!-- ===================================================================== -->
+      <section *ngIf="activeTab === 'reviews'" class="reviews-view">
+        <div class="content-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Patient Testimonials & Reviews</h2>
+              <p class="panel-subtitle">Average Rating: ⭐ {{ averageRating }} / 5.0 ({{ reviews.length }} verified patient reviews)</p>
+            </div>
+            <a routerLink="/doctors" target="_blank" class="btn-secondary">
+              View Public Doctor Profile &rarr;
+            </a>
+          </div>
+
+          <div class="stats-grid" style="margin-bottom: 24px;">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-amber">
+                ⭐
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">OVERALL CLINIC SCORE</span>
+                <div class="stat-value-row">
+                  <span class="stat-number">{{ averageRating }}</span>
+                  <span class="stat-sublabel">out of 5.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper stat-icon-teal">
+                💬
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">TOTAL REVIEWS</span>
+                <div class="stat-value-row">
+                  <span class="stat-number">{{ reviews.length }}</span>
+                  <span class="stat-sublabel">Verified submissions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="appointments-table">
+              <thead>
+                <tr>
+                  <th>Patient Name</th>
+                  <th>Treatment / Consultation</th>
+                  <th>Rating</th>
+                  <th>Date</th>
+                  <th>Feedback Comment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngIf="reviews.length === 0">
+                  <td colspan="5" class="text-center empty-table-cell">
+                    No patient reviews received yet.
+                  </td>
+                </tr>
+
+                <tr *ngFor="let r of reviews">
+                  <td>
+                    <div class="patient-cell-wrapper">
+                      <div class="patient-avatar-letter">{{ r.name.charAt(0).toUpperCase() }}</div>
+                      <span class="patient-name-strong">{{ r.name }}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="service-pill-table">{{ r.treatment }}</span>
+                  </td>
+                  <td>
+                    <div class="stars-line">
+                      <span *ngFor="let s of [1,2,3,4,5]" class="star-icon" [style.color]="s <= r.rating ? '#F59E0B' : '#CBD5E1'">★</span>
+                      <strong style="margin-left: 6px; font-size: 13px;">{{ r.rating }}.0</strong>
+                    </div>
+                  </td>
+                  <td>{{ r.date }}</td>
+                  <td>
+                    <span class="notes-text" style="max-width: 350px;">"{{ r.comment }}"</span>
                   </td>
                 </tr>
               </tbody>

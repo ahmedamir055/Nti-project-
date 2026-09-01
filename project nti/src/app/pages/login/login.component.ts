@@ -16,6 +16,8 @@ export class LoginComponent implements OnInit {
   showPassword = false;
   isLoading = false;
   isUnauthorizedNotice = false;
+  notRegisteredEmailError: string | null = null;
+  incorrectPasswordError = false;
   toastMessage: string | null = null;
   toastType: 'success' | 'error' = 'success';
 
@@ -29,12 +31,23 @@ export class LoginComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
+
+    this.loginForm.get('email')?.valueChanges.subscribe(() => {
+      this.notRegisteredEmailError = null;
+    });
+
+    this.loginForm.get('password')?.valueChanges.subscribe(() => {
+      this.incorrectPasswordError = false;
+    });
   }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       if (params['unauthorized'] === 'true' || params['returnUrl']?.includes('admin')) {
         this.isUnauthorizedNotice = true;
+      }
+      if (params['email']) {
+        this.loginForm.patchValue({ email: params['email'] });
       }
     });
   }
@@ -51,8 +64,6 @@ export class LoginComponent implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
-
-
   onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -60,6 +71,9 @@ export class LoginComponent implements OnInit {
     }
 
     this.isLoading = true;
+    this.notRegisteredEmailError = null;
+    this.incorrectPasswordError = false;
+
     const emailVal = (this.loginForm.value.email || '').trim();
     const passVal = this.loginForm.value.password;
 
@@ -86,12 +100,19 @@ export class LoginComponent implements OnInit {
         const status = err?.status;
         const msg = err?.error?.message;
 
+        if (status === 0 || err?.name === 'TimeoutError') {
+          this.showToast('Cannot connect to backend server. Please make sure the ASP.NET API is running on port 3000.', 'error');
+          return;
+        }
+
         if (status === 404 || (msg && (msg.toLowerCase().includes('not registered') || msg.toLowerCase().includes('no account') || msg.toLowerCase().includes('create an account')))) {
-          this.showToast(msg || 'This email is not registered. Please register first.', 'error');
+          this.notRegisteredEmailError = emailVal;
+          this.showToast(msg || 'This email is not registered. Please create an account first.', 'error');
           return;
         }
 
         if (status === 401 || (msg && (msg.toLowerCase().includes('password') || msg.toLowerCase().includes('credential')))) {
+          this.incorrectPasswordError = true;
           this.showToast(msg || 'Incorrect password. Please try again.', 'error');
           return;
         }
@@ -99,6 +120,11 @@ export class LoginComponent implements OnInit {
         this.showToast(msg || 'Login failed. Please verify your credentials.', 'error');
       }
     });
+  }
+
+  goToRegisterWithEmail(): void {
+    const emailToUse = this.notRegisteredEmailError || this.loginForm.value.email || '';
+    this.router.navigate(['/register'], { queryParams: { email: emailToUse } });
   }
 
   private showToast(message: string, type: 'success' | 'error' = 'success'): void {

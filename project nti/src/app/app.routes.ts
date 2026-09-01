@@ -5,6 +5,7 @@ import { RegisterComponent } from './pages/register/register.component';
 import { DoctorPageComponent } from './pages/DoctorPage/doctor-page.component';
 import { ContactBookingComponent } from './pages/contact/contact.component';
 import { AdminComponent } from './pages/admin/admin.component';
+import { PatientPortalComponent } from './pages/patient-portal/patient-portal.component';
 import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
@@ -20,17 +21,21 @@ export const routes: Routes = [
   { path: 'contact', component: ContactBookingComponent },
   { path: 'book', component: ContactBookingComponent },
 
-  // 4. Sign In Route
+  // 4. Patient Self-Service Portal (My Appointments & Reviews)
+  { path: 'my-appointments', component: PatientPortalComponent },
+  { path: 'patient-portal', component: PatientPortalComponent },
+
+  // 5. Sign In Route
   { path: 'login', component: LoginComponent },
 
-  // 5. Register Route
+  // 6. Register Route
   { path: 'register', component: RegisterComponent },
 
-  // 6. Clinic Admin Portal (Protected: Only Admin / Doctor can access)
+  // 7. Clinic Admin Portal (Protected: Only Admin / Doctor can access)
   { path: 'admin', component: AdminComponent, canActivate: [adminGuard] },
   { path: 'dashboard', component: AdminComponent, canActivate: [adminGuard] },
 
-  // 7. Wildcard fallback: Redirect any unknown path back to home page
+  // 8. Wildcard fallback: Redirect any unknown path back to home page
   { path: '**', redirectTo: '' }
 ];
 

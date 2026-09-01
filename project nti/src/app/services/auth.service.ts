@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, catchError, of, throwError } from 'rxjs';
+import { Observable, BehaviorSubject, tap, catchError, of, throwError, timeout } from 'rxjs';
 
 export interface User {
   id: number | string;
@@ -26,8 +26,10 @@ export class AuthService {
   private apiUrl = 'http://localhost:3000/api/auth';
   private tokenKey = 'hassan_derma_jwt_token';
   private userKey = 'hassan_derma_current_user';
-
   private usersListKey = 'hassan_derma_registered_users';
+
+  private currentUserSubject = new BehaviorSubject<User | null>(this.getCurrentUser());
+  public currentUser$ = this.currentUserSubject.asObservable();
 
   constructor(private http: HttpClient) {
     this.initDefaultUsers();
@@ -77,6 +79,7 @@ export class AuthService {
     const cleanPass = credentials.password || '';
 
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { email: cleanEmail, password: cleanPass }).pipe(
+      timeout(8000),
       tap(res => {
         if (res.success && res.data) {
           this.setSession(res.data.token, res.data.patient);
@@ -138,6 +141,7 @@ export class AuthService {
     const cleanEmail = (data.email || '').trim().toLowerCase();
 
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, { ...data, email: cleanEmail }).pipe(
+      timeout(8000),
       tap(res => {
         if (res.success && res.data) {
           this.setSession(res.data.token, res.data.patient);
@@ -197,6 +201,7 @@ export class AuthService {
     try {
       localStorage.setItem(this.tokenKey, token);
       localStorage.setItem(this.userKey, JSON.stringify(user));
+      this.currentUserSubject.next(user);
     } catch (e) {
       console.warn('LocalStorage save error:', e);
     }
@@ -236,6 +241,7 @@ export class AuthService {
     try {
       localStorage.removeItem(this.tokenKey);
       localStorage.removeItem(this.userKey);
+      this.currentUserSubject.next(null);
     } catch (e) {
       console.warn('LocalStorage removal error:', e);
     }

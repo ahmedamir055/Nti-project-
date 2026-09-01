@@ -106,6 +106,52 @@
   gap: 16px;
 }
 
+.nav-link-highlight {
+  color: var(--primary-teal) !important;
+  font-weight: 700 !important;
+}
+
+.mobile-actions {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+/* User Profile Badge (Right) */
+.user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  padding: 4px 12px 4px 4px;
+  border-radius: 9999px;
+}
+
+.user-avatar-small {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0F766E;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-badge-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0F766E;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Buttons */
 .btn {
   padding: 10px 24px;
@@ -142,14 +188,13 @@
 }
 
 .btn-logout {
-  background-color: var(--primary-teal);
-  color: var(--white);
-  border: 1px solid var(--primary-teal);
+  background-color: transparent;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
 }
 
 .btn-logout:hover {
-  background-color: var(--primary-teal-dark);
-  border-color: var(--primary-teal-dark);
+  background-color: #FEF2F2;
 }
 
 /* Mobile Toggle */

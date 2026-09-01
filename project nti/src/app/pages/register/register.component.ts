@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -22,17 +22,19 @@ export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): V
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   registerForm: FormGroup;
   showPassword = false;
   showConfirmPassword = false;
   isLoading = false;
+  existingEmailError: string | null = null;
   toastMessage: string | null = null;
   toastType: 'success' | 'error' = 'success';
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private route: ActivatedRoute,
     private authService: AuthService
   ) {
     this.registerForm = this.fb.group(
@@ -46,6 +48,18 @@ export class RegisterComponent {
       },
       { validators: passwordMatchValidator }
     );
+
+    this.registerForm.get('email')?.valueChanges.subscribe(() => {
+      this.existingEmailError = null;
+    });
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      if (params['email']) {
+        this.registerForm.patchValue({ email: params['email'] });
+      }
+    });
   }
 
   get fullName() {
@@ -94,6 +108,7 @@ export class RegisterComponent {
     }
 
     this.isLoading = true;
+    this.existingEmailError = null;
     const formVal = this.registerForm.value;
 
     this.authService.register({
@@ -107,20 +122,30 @@ export class RegisterComponent {
         this.isLoading = false;
         this.showToast('Account created successfully! Redirecting to sign in...', 'success');
         setTimeout(() => {
-          this.router.navigate(['/login']);
+          this.router.navigate(['/login'], { queryParams: { email: formVal.email } });
         }, 1200);
       },
       error: (err) => {
         this.isLoading = false;
         const status = err?.status;
         const msg = err?.error?.message;
+        if (status === 0 || err?.name === 'TimeoutError') {
+          this.showToast('Cannot connect to backend server. Please make sure the ASP.NET API is running on port 3000.', 'error');
+          return;
+        }
         if (status === 409 || (msg && (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('in use') || msg.toLowerCase().includes('exists')))) {
-          this.showToast(msg || 'This email is already registered. Please login instead.', 'error');
+          this.existingEmailError = formVal.email;
+          this.showToast(msg || 'This email is already registered. Please log in or use another email.', 'error');
           return;
         }
         this.showToast(msg || 'Registration failed. Please check your data.', 'error');
       }
     });
+  }
+
+  goToLoginWithEmail(): void {
+    const emailToUse = this.existingEmailError || this.registerForm.value.email || '';
+    this.router.navigate(['/login'], { queryParams: { email: emailToUse } });
   }
 
   private showToast(message: string, type: 'success' | 'error' = 'success'): void {
